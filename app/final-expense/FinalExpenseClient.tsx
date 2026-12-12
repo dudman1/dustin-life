@@ -328,7 +328,10 @@ export default function FinalExpenseClient() {
                     <p className="step-question">What&apos;s your name?</p>
                     <p className="step-why">So Dustin knows who he&apos;s helping, that&apos;s it.</p>
                     <div className="input-row">
+                      <div className="field">
+                      <label className="field-label" htmlFor="fe-first-name">First name</label>
                       <input
+                        id="fe-first-name"
                         type="text"
                         className="step-input"
                         placeholder="First name"
@@ -346,7 +349,11 @@ export default function FinalExpenseClient() {
                         }}
                         onChange={(e) => setFormData((prev) => ({ ...prev, firstName: e.target.value }))}
                       />
+                      </div>
+                      <div className="field">
+                      <label className="field-label" htmlFor="fe-last-name">Last name</label>
                       <input
+                        id="fe-last-name"
                         type="text"
                         className="step-input"
                         placeholder="Last name"
@@ -354,6 +361,7 @@ export default function FinalExpenseClient() {
                         value={formData.lastName}
                         onChange={(e) => setFormData((prev) => ({ ...prev, lastName: e.target.value }))}
                       />
+                      </div>
                     </div>
                     <button className="step-btn" onClick={() => nextStep(1)}>Next →</button>
                   </div>
@@ -361,7 +369,9 @@ export default function FinalExpenseClient() {
                   <div ref={currentStep === 2 ? activeStepRef : undefined} className={`form-step${currentStep === 2 ? " active" : ""}`} data-step="2">
                     <p className="step-question">What state do you live in?</p>
                     <p className="step-why">Coverage availability and pricing vary by state. We&apos;re licensed in all 50 states.</p>
+                    <label className="field-label" htmlFor="fe-state">State</label>
                     <select
+                      id="fe-state"
                       className="step-select"
                       value={formData.state}
                       onChange={(e) => setFormData((prev) => ({ ...prev, state: e.target.value }))}
@@ -379,7 +389,10 @@ export default function FinalExpenseClient() {
                     <p className="step-question">When were you born?</p>
                     <p className="step-why">Your age helps us find the right final expense options and accurate pricing for you.</p>
                     <div className="dob-row">
+                      <div className="field">
+                      <label className="field-label" htmlFor="fe-dob-month">Month</label>
                       <select
+                        id="fe-dob-month"
                         className="step-select dob-select dob-select-month"
                         autoComplete="bday-month"
                         value={dobMonth}
@@ -390,7 +403,11 @@ export default function FinalExpenseClient() {
                           <option key={value} value={value}>{value} · {label}</option>
                         ))}
                       </select>
+                      </div>
+                      <div className="field">
+                      <label className="field-label" htmlFor="fe-dob-day">Day</label>
                       <select
+                        id="fe-dob-day"
                         className="step-select dob-select dob-select-day"
                         autoComplete="bday-day"
                         value={dobDay}
@@ -401,7 +418,11 @@ export default function FinalExpenseClient() {
                           <option key={day} value={day}>{day}</option>
                         ))}
                       </select>
+                      </div>
+                      <div className="field">
+                      <label className="field-label" htmlFor="fe-dob-year">Year</label>
                       <select
+                        id="fe-dob-year"
                         className="step-select dob-select dob-select-year"
                         autoComplete="bday-year"
                         value={dobYear}
@@ -412,6 +433,7 @@ export default function FinalExpenseClient() {
                           <option key={year} value={year}>{year}</option>
                         ))}
                       </select>
+                      </div>
                     </div>
                     <button className="step-btn" onClick={() => nextStep(3)}>Next →</button>
                     <button className="step-back" onClick={() => prevStep(3)}>← Back</button>
@@ -420,7 +442,9 @@ export default function FinalExpenseClient() {
                   <div ref={currentStep === 4 ? activeStepRef : undefined} className={`form-step${currentStep === 4 ? " active" : ""}`} data-step="4">
                     <p className="step-question">What&apos;s the best number to reach you?</p>
                     <p className="step-why">Dustin will call you personally, usually within one business day.</p>
+                    <label className="field-label" htmlFor="fe-phone">Phone number</label>
                     <input
+                      id="fe-phone"
                       type="tel"
                       className="step-input"
                       placeholder="(248) 555-0100"
@@ -1090,6 +1114,16 @@ export default function FinalExpenseClient() {
           text-align: center;
           margin-bottom: 24px;
           line-height: 1.5;
+        }
+        .fe-page .field { min-width: 0; }
+        .fe-page .field-label {
+          display: block;
+          font-size: 15px;
+          font-weight: 700;
+          color: var(--text);
+          line-height: 1.3;
+          margin-bottom: 6px;
+          text-align: left;
         }
         .fe-page .step-input {
           width: 100%;
