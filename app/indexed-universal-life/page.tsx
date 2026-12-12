@@ -51,16 +51,15 @@ export default function IndexedUniversalLifePage() {
                   controls
                   playsInline
                   preload="metadata"
-                  poster="/video/iul-intro-poster.png"
+                  poster="/video/iul-intro-v2-poster.jpg"
                   className={styles.iulIntroVideo}
                 >
-                  <source src="/video/iul-intro.mp4" type="video/mp4" />
+                  <source src="/video/iul-intro-v2.mp4" type="video/mp4" />
                   <track
                     kind="captions"
-                    src="/video/iul-intro.vtt"
+                    src="/video/iul-intro-v2.vtt"
                     srcLang="en"
                     label="English"
-                    default
                   />
                 </video>
               </div>
