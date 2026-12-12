@@ -12,6 +12,8 @@ type FormDataState = {
   phone: string;
 };
 
+type FieldErrorKey = "name" | "state" | "dob" | "phone" | "consent";
+
 const TOTAL_STEPS = 4;
 const MONTHS = [
   ["01", "January"],
@@ -54,6 +56,7 @@ export default function FinalExpenseClient() {
   const [dobDay, setDobDay] = useState("");
   const [dobYear, setDobYear] = useState("");
   const [tcpaConsent, setTcpaConsent] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldErrorKey, string>>>({});
   const [formData, setFormData] = useState<FormDataState>({
     dob: "",
     state: "",
@@ -172,16 +175,48 @@ export default function FinalExpenseClient() {
     return validYear && validMonth && validDay ? candidate : "";
   };
 
+  const clearFieldError = (key: FieldErrorKey) => {
+    setFieldErrors((prev) => {
+      if (!prev[key]) {
+        return prev;
+      }
+
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
+
+  // Shows the message under the field and moves focus to it. The first-name field is
+  // left alone until the visitor has touched it, so its form-start tracking still
+  // fires only on a real tap, exactly as before.
+  const showFieldError = (key: FieldErrorKey, message: string, focusId: string) => {
+    setFieldErrors((prev) => ({ ...prev, [key]: message }));
+
+    if (focusId === "fe-first-name" && !formStartedRef.current) {
+      return;
+    }
+
+    const target = document.getElementById(focusId);
+    if (target instanceof HTMLElement) {
+      target.focus();
+    }
+  };
+
   const nextStep = (step: number) => {
     if (step === 1) {
       if (!formData.firstName.trim() || !formData.lastName.trim()) {
-        window.alert("Please enter your full name.");
+        showFieldError(
+          "name",
+          "Please enter your full name.",
+          !formData.firstName.trim() ? "fe-first-name" : "fe-last-name",
+        );
         return;
       }
     }
 
     if (step === 2 && !formData.state) {
-      window.alert("Please select your state.");
+      showFieldError("state", "Please select your state.", "fe-state");
       return;
     }
 
@@ -189,13 +224,21 @@ export default function FinalExpenseClient() {
       const dob = buildDobFromParts(dobYear, dobMonth, dobDay);
 
       if (!dob) {
-        window.alert("Please select a valid full date of birth.");
+        const focusId = !dobMonth
+          ? "fe-dob-month"
+          : !dobDay
+            ? "fe-dob-day"
+            : !dobYear
+              ? "fe-dob-year"
+              : "fe-dob-day";
+        showFieldError("dob", "Please select a valid full date of birth.", focusId);
         return;
       }
 
       setFormData((prev) => ({ ...prev, dob }));
     }
 
+    setFieldErrors({});
     shouldScrollStepRef.current = true;
     setCurrentStep(step + 1);
   };
@@ -207,14 +250,16 @@ export default function FinalExpenseClient() {
 
   const submitForm = async () => {
     if (!formData.phone.trim()) {
-      window.alert("Please enter your phone number.");
+      showFieldError("phone", "Please enter your phone number.", "fe-phone");
       return;
     }
 
     if (!tcpaConsent) {
-      window.alert("Please review and accept the consent statement.");
+      showFieldError("consent", "Please review and accept the consent statement.", "fe-consent");
       return;
     }
+
+    setFieldErrors({});
 
     setSubmitError("");
     setSubmitting(true);
@@ -336,6 +381,8 @@ export default function FinalExpenseClient() {
                         className="step-input"
                         placeholder="First name"
                         autoComplete="given-name"
+                        aria-invalid={fieldErrors.name && !formData.firstName.trim() ? true : undefined}
+                        aria-describedby={fieldErrors.name ? "fe-name-error" : undefined}
                         value={formData.firstName}
                         onFocus={() => {
                           if (!formStartedRef.current) {
@@ -347,7 +394,10 @@ export default function FinalExpenseClient() {
                             });
                           }
                         }}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, firstName: e.target.value }))}
+                        onChange={(e) => {
+                          clearFieldError("name");
+                          setFormData((prev) => ({ ...prev, firstName: e.target.value }));
+                        }}
                       />
                       </div>
                       <div className="field">
@@ -358,11 +408,17 @@ export default function FinalExpenseClient() {
                         className="step-input"
                         placeholder="Last name"
                         autoComplete="family-name"
+                        aria-invalid={fieldErrors.name && !formData.lastName.trim() ? true : undefined}
+                        aria-describedby={fieldErrors.name ? "fe-name-error" : undefined}
                         value={formData.lastName}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, lastName: e.target.value }))}
+                        onChange={(e) => {
+                          clearFieldError("name");
+                          setFormData((prev) => ({ ...prev, lastName: e.target.value }));
+                        }}
                       />
                       </div>
                     </div>
+                    {fieldErrors.name ? <p className="field-error" id="fe-name-error" role="alert">{fieldErrors.name}</p> : null}
                     <button className="step-btn" onClick={() => nextStep(1)}>Next →</button>
                   </div>
 
@@ -373,14 +429,20 @@ export default function FinalExpenseClient() {
                     <select
                       id="fe-state"
                       className="step-select"
+                      aria-invalid={fieldErrors.state ? true : undefined}
+                      aria-describedby={fieldErrors.state ? "fe-state-error" : undefined}
                       value={formData.state}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, state: e.target.value }))}
+                      onChange={(e) => {
+                        clearFieldError("state");
+                        setFormData((prev) => ({ ...prev, state: e.target.value }));
+                      }}
                     >
                       <option value="" disabled>Select your state</option>
                       {STATES.map((state) => (
                         <option key={state} value={state}>{state}</option>
                       ))}
                     </select>
+                    {fieldErrors.state ? <p className="field-error" id="fe-state-error" role="alert">{fieldErrors.state}</p> : null}
                     <button className="step-btn" onClick={() => nextStep(2)}>Next →</button>
                     <button className="step-back" onClick={() => prevStep(2)}>← Back</button>
                   </div>
@@ -395,8 +457,13 @@ export default function FinalExpenseClient() {
                         id="fe-dob-month"
                         className="step-select dob-select dob-select-month"
                         autoComplete="bday-month"
+                        aria-invalid={fieldErrors.dob && !dobMonth ? true : undefined}
+                        aria-describedby={fieldErrors.dob ? "fe-dob-error" : undefined}
                         value={dobMonth}
-                        onChange={(e) => setDobMonth(e.target.value)}
+                        onChange={(e) => {
+                          clearFieldError("dob");
+                          setDobMonth(e.target.value);
+                        }}
                       >
                         <option value="" disabled>Month</option>
                         {MONTHS.map(([value, label]) => (
@@ -410,8 +477,13 @@ export default function FinalExpenseClient() {
                         id="fe-dob-day"
                         className="step-select dob-select dob-select-day"
                         autoComplete="bday-day"
+                        aria-invalid={fieldErrors.dob && (!dobDay || (dobMonth && dobYear)) ? true : undefined}
+                        aria-describedby={fieldErrors.dob ? "fe-dob-error" : undefined}
                         value={dobDay}
-                        onChange={(e) => setDobDay(e.target.value)}
+                        onChange={(e) => {
+                          clearFieldError("dob");
+                          setDobDay(e.target.value);
+                        }}
                       >
                         <option value="" disabled>Day</option>
                         {DAYS.map((day) => (
@@ -425,8 +497,13 @@ export default function FinalExpenseClient() {
                         id="fe-dob-year"
                         className="step-select dob-select dob-select-year"
                         autoComplete="bday-year"
+                        aria-invalid={fieldErrors.dob && !dobYear ? true : undefined}
+                        aria-describedby={fieldErrors.dob ? "fe-dob-error" : undefined}
                         value={dobYear}
-                        onChange={(e) => setDobYear(e.target.value)}
+                        onChange={(e) => {
+                          clearFieldError("dob");
+                          setDobYear(e.target.value);
+                        }}
                       >
                         <option value="" disabled>Year</option>
                         {YEARS.map((year) => (
@@ -435,6 +512,7 @@ export default function FinalExpenseClient() {
                       </select>
                       </div>
                     </div>
+                    {fieldErrors.dob ? <p className="field-error" id="fe-dob-error" role="alert">{fieldErrors.dob}</p> : null}
                     <button className="step-btn" onClick={() => nextStep(3)}>Next →</button>
                     <button className="step-back" onClick={() => prevStep(3)}>← Back</button>
                   </div>
@@ -449,13 +527,31 @@ export default function FinalExpenseClient() {
                       className="step-input"
                       placeholder="(248) 555-0100"
                       autoComplete="tel"
+                      aria-invalid={fieldErrors.phone ? true : undefined}
+                      aria-describedby={fieldErrors.phone ? "fe-phone-error" : undefined}
                       value={formData.phone}
-                      onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
+                      onChange={(e) => {
+                        clearFieldError("phone");
+                        setFormData((prev) => ({ ...prev, phone: e.target.value }));
+                      }}
                     />
+                    {fieldErrors.phone ? <p className="field-error" id="fe-phone-error" role="alert">{fieldErrors.phone}</p> : null}
                     <div className="step-consent">
-                      <input type="checkbox" checked={tcpaConsent} onChange={(e) => setTcpaConsent(e.target.checked)} required />
+                      <input
+                        id="fe-consent"
+                        type="checkbox"
+                        checked={tcpaConsent}
+                        aria-invalid={fieldErrors.consent ? true : undefined}
+                        aria-describedby={fieldErrors.consent ? "fe-consent-error" : undefined}
+                        onChange={(e) => {
+                          clearFieldError("consent");
+                          setTcpaConsent(e.target.checked);
+                        }}
+                        required
+                      />
                       <span>I agree to receive calls and texts from Dustin McCormick at the number provided regarding insurance quotes and related information. Message and data rates may apply. Reply STOP to opt out at any time. Consent is not a condition of purchase. View our <a href="/privacy">Privacy Policy</a>.</span>
                     </div>
+                    {fieldErrors.consent ? <p className="field-error" id="fe-consent-error" role="alert">{fieldErrors.consent}</p> : null}
                     {submitError ? <p className="submit-error">{submitError}</p> : null}
                     <button className="step-btn" onClick={submitForm} disabled={submitting}>{submitting ? "Submitting..." : "Get My Free Quote →"}</button>
                     <button className="step-back" onClick={() => prevStep(4)}>← Back</button>
@@ -1124,6 +1220,21 @@ export default function FinalExpenseClient() {
           line-height: 1.3;
           margin-bottom: 6px;
           text-align: left;
+        }
+        .fe-page .field-error {
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--error, #B42318);
+          line-height: 1.4;
+          text-align: left;
+          margin: -12px 0 16px;
+        }
+        .fe-page .step-input[aria-invalid='true'],
+        .fe-page .step-select[aria-invalid='true'] { border-color: var(--error, #B42318); }
+        .fe-page .step-input[aria-invalid='true']:focus,
+        .fe-page .step-select[aria-invalid='true']:focus {
+          border-color: var(--error, #B42318);
+          box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.16);
         }
         .fe-page .step-input {
           width: 100%;
