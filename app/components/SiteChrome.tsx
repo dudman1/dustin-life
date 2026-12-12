@@ -226,9 +226,11 @@ export function SiteFooter() {
       <div className={`${styles.wrap} ${styles.footerInner}`}>
         <div className={styles.footerName}>Dustin McCormick</div>
         <p className={styles.footerAddress}>
-          101 W Big Beaver Rd Ste 345, Troy, MI 48084
+          <span>101 W Big Beaver Rd Ste 345, Troy, MI 48084</span>
           <br />
-          {CONTACT_PHONE_DISPLAY}
+          <a className={styles.footerPhone} href={`tel:${CONTACT_PHONE_TEL}`}>
+            {CONTACT_PHONE_DISPLAY}
+          </a>
         </p>
         <div className={styles.footerLinks}>
           <Link href="/privacy">Privacy Policy</Link>
