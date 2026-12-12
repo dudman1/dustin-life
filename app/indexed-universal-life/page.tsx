@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { CONTACT_PHONE_TEL } from "@/lib/contact";
 import SiteChrome from "@/app/components/SiteChrome";
-import ScrollToVideo from "@/app/indexed-universal-life/ScrollToVideo";
+import AssessmentForm from "@/app/components/AssessmentForm";
 import styles from "../dustinlife-v2.module.css";
 
 export const metadata = pageMetadata({
@@ -22,51 +21,48 @@ function ShieldIcon() {
 
 export default function IndexedUniversalLifePage() {
   return (
-    <SiteChrome current="iul">
-<main className={styles.main}>
+    <SiteChrome current="iul" stickyCtaHref="#assessment">
+      <main className={styles.main}>
         <div className={styles.wrap}>
           <section className={styles.hero}>
-            <div className={styles.heroCopy}>
-              <div className={styles.eyebrow}>
-                <ShieldIcon />
-                Indexed Universal Life
+            <div className={styles.iulHeroSplit}>
+              <div className={styles.heroCopy}>
+                <div className={styles.eyebrow}>
+                  <ShieldIcon />
+                  Indexed Universal Life
+                </div>
+                <h1 className={styles.display}>Indexed Universal Life, without the sales pitch.</h1>
+                <p className={styles.lead}>
+                  IUL is permanent life insurance first. The cash value potential is real, but it depends entirely on how the policy is designed and funded. I&apos;ll help you understand whether it actually fits before you commit to anything.
+                </p>
+                <div className={styles.heroActions}>
+                  <a className={styles.primaryLink} href="#assessment">Get My Free Assessment</a>
+                </div>
               </div>
-              <h1 className={styles.display}>Indexed Universal Life, without the sales pitch.</h1>
-              <p className={styles.lead}>
-                IUL is permanent life insurance first. The cash value potential is real, but it depends entirely on how the policy is designed and funded. I&apos;ll help you understand whether it actually fits before you commit to anything.
-              </p>
-              <div className={styles.heroActions}>
-                <ScrollToVideo className={styles.primaryLink}>Watch the Quick Intro</ScrollToVideo>
-                <Link className={styles.outlineLink} href="/#assessment">Get My Free Assessment</Link>
-              </div>
-            </div>
-          </section>
 
-          <section className={`${styles.section} ${styles.videoSection}`} id="video">
-            <div className={styles.videoCard}>
-              <h2 className={styles.sectionTitle}>Quick Intro</h2>
-              <p className={styles.sectionIntro}>Start here if you want a fast overview before looking at the details.</p>
-              <div className={styles.videoFrame}>
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster="/video/iul-intro-v2-poster.jpg"
-                  className={styles.iulIntroVideo}
-                >
-                  <source src="/video/iul-intro-v2.mp4" type="video/mp4" />
-                  <track
-                    kind="captions"
-                    src="/video/iul-intro-v2.vtt"
-                    srcLang="en"
-                    label="English"
-                    default
-                  />
-                </video>
+              <div className={styles.iulHeroVideo} id="video">
+                <div className={styles.videoFrame}>
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/video/iul-intro-v2-poster.jpg"
+                    className={styles.iulIntroVideo}
+                  >
+                    <source src="/video/iul-intro-v2.mp4" type="video/mp4" />
+                    <track
+                      kind="captions"
+                      src="/video/iul-intro-v2.vtt"
+                      srcLang="en"
+                      label="English"
+                      default
+                    />
+                  </video>
+                </div>
+                <p className={styles.videoDisclaimer}>
+                  Hypothetical illustration for education only. Not an offer. Guarantees are subject to the claims-paying ability of the issuing insurer.
+                </p>
               </div>
-              <p className={styles.videoDisclaimer}>
-                Hypothetical illustration for education only. Not an offer. Guarantees are subject to the claims-paying ability of the issuing insurer.
-              </p>
             </div>
           </section>
 
@@ -117,8 +113,8 @@ export default function IndexedUniversalLifePage() {
                   If you&apos;re comparing final expense, term, or Indexed Universal Life, start with the assessment and I&apos;ll help you sort out what belongs in the conversation.
                 </p>
                 <div className={styles.heroActions}>
-                  <Link className={styles.primaryLink} href="/#assessment">Get My Free Assessment</Link>
-                  <a className={styles.outlineLink} href={`mailto:${CONTACT_EMAIL}`}>Talk to Dustin</a>
+                  <a className={styles.primaryLink} href="#assessment">Get My Free Assessment</a>
+                  <a className={styles.outlineLink} href={`tel:${CONTACT_PHONE_TEL}`}>Talk to Dustin</a>
                 </div>
               </div>
               <aside className={styles.callout}>
@@ -132,6 +128,7 @@ export default function IndexedUniversalLifePage() {
               </aside>
             </div>
           </section>
+
           <section className={styles.section}>
             <div className={styles.centerCard}>
               <div className={styles.centerCardInner}>
@@ -143,11 +140,13 @@ export default function IndexedUniversalLifePage() {
                 </p>
                 <div className={styles.heroActions}>
                   <a className={styles.primaryLink} href="/iul-compass/">Open IUL Compass</a>
-                  <Link className={styles.outlineLink} href="/#assessment">Get My Free Assessment</Link>
+                  <a className={styles.outlineLink} href="#assessment">Get My Free Assessment</a>
                 </div>
               </div>
             </div>
           </section>
+
+          <AssessmentForm />
         </div>
       </main>
     </SiteChrome>

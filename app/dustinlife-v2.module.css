@@ -324,7 +324,6 @@
 .infoCard,
 .formCard,
 .callout,
-.videoCard,
 .faqItem {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
@@ -343,7 +342,6 @@
   padding: 40px 36px;
 }
 
-.videoCard,
 .formCard,
 .callout {
   padding: 32px;
@@ -509,6 +507,28 @@
   grid-template-columns: minmax(0, 1.25fr) 320px;
   gap: 32px;
   align-items: center;
+}
+
+.iulHeroSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.iulHeroVideo {
+  scroll-margin-top: 96px;
+}
+
+.iulHeroVideo .videoFrame {
+  margin: 0;
+  max-width: 100%;
+}
+
+.iulHeroVideo .videoDisclaimer {
+  margin: 10px 0 0;
+  max-width: 100%;
+  text-align: left;
 }
 
 .heroChecklistCard {
@@ -876,10 +896,6 @@
 }
 
 /* ── Video Section ─────────────────────────────────────────── */
-.videoSection {
-  scroll-margin-top: 96px;
-}
-
 .videoFrame {
   overflow: hidden;
   border-radius: var(--radius-control);
@@ -1166,6 +1182,7 @@
   }
 
   .heroSplit,
+  .iulHeroSplit,
   .infoGrid,
   .twoCol {
     grid-template-columns: 1fr;
@@ -1212,6 +1229,14 @@
     font-size: 12px;
   }
 
+  .iulHeroSplit {
+    gap: 18px;
+  }
+
+  .iulHeroVideo {
+    scroll-margin-top: 76px;
+  }
+
   .sectionCard {
     padding: 8px 0;
   }
@@ -1220,7 +1245,6 @@
   .infoCard,
   .formCard,
   .callout,
-  .videoCard,
   .faqItem,
   .centerCardInner,
   .legalArticle {
@@ -1264,10 +1288,6 @@
   .processCallLink {
     width: 100%;
     justify-content: center;
-  }
-
-  .videoSection {
-    scroll-margin-top: 76px;
   }
 
   .videoFrame {
