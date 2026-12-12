@@ -60,6 +60,7 @@ export default function IndexedUniversalLifePage() {
                     src="/video/iul-intro-v2.vtt"
                     srcLang="en"
                     label="English"
+                    default
                   />
                 </video>
               </div>
