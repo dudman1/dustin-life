@@ -536,7 +536,7 @@ export default function FinalExpenseClient() {
                       }}
                     />
                     {fieldErrors.phone ? <p className="field-error" id="fe-phone-error" role="alert">{fieldErrors.phone}</p> : null}
-                    <div className="step-consent">
+                    <label className="step-consent">
                       <input
                         id="fe-consent"
                         type="checkbox"
@@ -550,7 +550,7 @@ export default function FinalExpenseClient() {
                         required
                       />
                       <span>I agree to receive calls and texts from Dustin McCormick at the number provided regarding insurance quotes and related information. Message and data rates may apply. Reply STOP to opt out at any time. Consent is not a condition of purchase. View our <a href="/privacy">Privacy Policy</a>.</span>
-                    </div>
+                    </label>
                     {fieldErrors.consent ? <p className="field-error" id="fe-consent-error" role="alert">{fieldErrors.consent}</p> : null}
                     {submitError ? <p className="submit-error">{submitError}</p> : null}
                     <button className="step-btn" onClick={submitForm} disabled={submitting}>{submitting ? "Submitting..." : "Get My Free Quote →"}</button>
@@ -1297,6 +1297,7 @@ export default function FinalExpenseClient() {
         }
         .fe-page .step-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(30, 77, 59, 0.16); }
         .fe-page .step-consent {
+          cursor: pointer;
           display: flex;
           align-items: flex-start;
           gap: 12px;
