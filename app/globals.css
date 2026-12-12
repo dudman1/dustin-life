@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-playfair);
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-heading: var(--font-playfair), Georgia, serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,80 +46,74 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --color-gold: #c8a96e;
-  --color-gold-dark: #a68b4b;
-  --color-gold-light: #dfc08a;
-  --color-brand-gold: #8F6D34;
-  --color-dark: #0f1115;
+  --color-pine: var(--pine);
+  --color-pine-hover: var(--pine-hover);
+  --color-brass-text: var(--brass-text);
+  --color-gold-rule: var(--gold-rule);
+  --color-brand-gold: var(--brass-text);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  /* Warm Michigan Editorial design tokens */
+  --bg-canvas: #F7F3EC;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #EFE9DF;
+  --bg-badge: #F5EFE4;
+  --border-hairline: #DED5C7;
+  --border-strong: #CBBFA9;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --ink-primary: #16201D;
+  --ink-body: #454D49;
+  --ink-muted: #595F5B;
+
+  --pine: #1E4D3B;
+  --pine-hover: #163A2C;
+  --pine-soft: #E8F0EC;
+  --brass-text: #7A5618;
+  --gold-rule: #B69148;
+  --error: #B42318;
+  --error-bg: #FEF3F2;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 8px 24px rgba(22, 32, 29, 0.06);
+  --shadow-elevated: 0 12px 32px rgba(22, 32, 29, 0.09);
+
+  /* shadcn compatibility tokens mapped to the editorial palette */
+  --background: #F7F3EC;
+  --foreground: #16201D;
+  --card: #FFFFFF;
+  --card-foreground: #16201D;
+  --popover: #FFFFFF;
+  --popover-foreground: #16201D;
+  --primary: #1E4D3B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFE9DF;
+  --secondary-foreground: #16201D;
+  --muted: #EFE9DF;
+  --muted-foreground: #595F5B;
+  --accent: #F5EFE4;
+  --accent-foreground: #16201D;
+  --destructive: #B42318;
+  --border: #DED5C7;
+  --input: #CBBFA9;
+  --ring: #1E4D3B;
+  --chart-1: #1E4D3B;
+  --chart-2: #7A5618;
+  --chart-3: #454D49;
+  --chart-4: #B69148;
+  --chart-5: #16201D;
+  --radius: 0.75rem;
+  --sidebar: #F7F3EC;
+  --sidebar-foreground: #16201D;
+  --sidebar-primary: #1E4D3B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EFE9DF;
+  --sidebar-accent-foreground: #16201D;
+  --sidebar-border: #DED5C7;
+  --sidebar-ring: #1E4D3B;
 }
 
 @layer base {
@@ -127,19 +121,23 @@
     @apply border-border;
   }
   body {
-    @apply text-foreground;
-    background-color: #0d0e12;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-source-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-source-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-canvas);
     scroll-behavior: smooth;
-    scroll-padding-top: 236px;
-    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: 84px;
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   }
 
   @media (min-width: 761px) {
     html {
-      scroll-padding-top: 108px;
+      scroll-padding-top: 96px;
       scroll-padding-bottom: 0;
     }
   }
@@ -147,160 +145,6 @@
 
 /* Global keyboard focus indicator */
 html :focus-visible {
-  outline: 3px solid #8F6D34;
+  outline: 3px solid var(--pine);
   outline-offset: 2px;
 }
-
-.font-playfair {
-  font-family: var(--font-playfair), serif;
-}
-
-/* ── Gradient Mesh Background ────────────────────────── */
-@keyframes gradientMesh {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.gradient-mesh {
-  background: linear-gradient(
-    135deg,
-    #0f1115 0%,
-    #0d0f18 20%,
-    #111520 40%,
-    #0a0d14 60%,
-    #0d0f18 80%,
-    #0f1115 100%
-  );
-  background-size: 400% 400%;
-  animation: gradientMesh 20s ease infinite alternate;
-}
-
-/* ── Hero Texture Overlay ───────────────────────────── */
-.hero-texture {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(15, 17, 21, 0.88),
-      rgba(15, 17, 21, 0.96)
-    ),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
-  background-size: cover, 256px 256px;
-  background-repeat: no-repeat, repeat;
-  background-position: center, center;
-}
-
-/* ── Glassmorphism Card ──────────────────────────────── */
-.glass-card {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(200, 169, 110, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(200, 169, 110, 0.05);
-}
-
-/* ── Gold Input Glow ─────────────────────────────────── */
-.gold-input {
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.gold-input:focus {
-  border-color: #c8a96e;
-  box-shadow: 0 0 0 1px rgba(200, 169, 110, 0.3),
-    0 0 20px rgba(200, 169, 110, 0.1);
-  outline: none;
-}
-
-/* ── Shimmer Button ──────────────────────────────────── */
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-.btn-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shimmer::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.15) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.btn-shimmer:hover::after {
-  opacity: 1;
-  animation: shimmer 1.5s ease infinite;
-}
-
-/* ── Pulse Attention ─────────────────────────────────── */
-@keyframes pulseGold {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(200, 169, 110, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(200, 169, 110, 0);
-  }
-}
-
-.pulse-attention {
-  animation: pulseGold 2.5s ease-in-out 3;
-}
-
-/* ── Success Checkmark ───────────────────────────────── */
-@keyframes checkPop {
-  0% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.check-pop {
-  animation: checkPop 0.5s ease-out forwards;
-}
-
-/* ── Social Icon Glow ────────────────────────────────── */
-.social-icon {
-  transition: color 0.3s ease, filter 0.3s ease;
-}
-
-.social-icon:hover {
-  color: #c8a96e;
-  filter: drop-shadow(0 0 6px rgba(200, 169, 110, 0.5));
-}
-
-/*
----
-*Last updated: 2026-04-12 21:02 ET | Updated by: Forge*
-*/
