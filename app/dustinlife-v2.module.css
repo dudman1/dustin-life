@@ -866,6 +866,12 @@
   border-color: var(--error);
 }
 
+.input[aria-invalid="true"]:focus,
+.select[aria-invalid="true"]:focus {
+  outline-color: var(--error);
+  border-color: var(--error);
+}
+
 .error {
   margin-top: 14px;
   padding: 12px 14px;

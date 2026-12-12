@@ -1263,7 +1263,7 @@ export default function FinalExpenseClient() {
           gap: 10px;
           margin-bottom: 20px;
         }
-        .fe-page .dob-select {
+        .fe-page .dob-row .dob-select {
           margin-bottom: 0;
           text-align: left;
         }
