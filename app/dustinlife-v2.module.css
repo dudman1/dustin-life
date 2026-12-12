@@ -316,6 +316,7 @@
 
 .section {
   margin-top: 32px;
+  scroll-margin-top: 96px;
 }
 
 .hero,
@@ -324,8 +325,7 @@
 .formCard,
 .callout,
 .videoCard,
-.faqItem,
-.profileCard {
+.faqItem {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
@@ -345,8 +345,7 @@
 
 .videoCard,
 .formCard,
-.callout,
-.profileCard {
+.callout {
   padding: 32px;
 }
 
@@ -380,11 +379,9 @@
 .display,
 .sectionTitle,
 .cardTitle,
-.profileName,
 .footerName,
 .intentionalTitle,
 .faqQuestion,
-.humanTrustLead,
 .heroChecklistHeader {
   font-family: var(--font-playfair), Georgia, serif;
   color: var(--ink-primary);
@@ -465,7 +462,48 @@
   line-height: 1.55;
 }
 
-/* ── Hero Split & Checklist Card ───────────────────────────── */
+/* ── Hero Split, Name Card & Checklist Card ────────────────── */
+.heroTopMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.heroNameCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+}
+
+.heroAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--gold-rule);
+  flex: 0 0 auto;
+}
+
+.heroAgentName {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.heroAgentRole {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
 .heroSplit {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) 320px;
@@ -516,78 +554,9 @@
   flex: 0 0 auto;
 }
 
-/* ── Human Trust Strip ─────────────────────────────────────── */
-.humanTrustStrip {
-  margin-top: 24px;
-}
-
-.humanTrustInner {
-  padding: 24px;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-card);
-}
-
-.humanTrustLead {
-  margin: 0 0 16px;
-  text-align: center;
-  font-size: clamp(20px, 2.4vw, 24px);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.humanTrustChips {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.humanTrustChip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 10px 10px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  line-height: 1.3;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-a.humanTrustChip {
-  border-color: var(--pine);
-  color: var(--pine);
-  background: var(--pine-soft);
-}
-
-a.humanTrustChip:hover {
-  background: var(--pine);
-  color: #FFFFFF;
-}
-
-a.humanTrustChip:hover svg {
-  color: #FFFFFF;
-}
-
-.humanTrustChip svg {
-  width: 17px;
-  height: 17px;
-  color: var(--pine);
-  flex: 0 0 auto;
-}
-
 /* ── Grids & Cards ─────────────────────────────────────────── */
 .pathGrid,
 .infoGrid,
-.infoGridCompact,
 .twoCol,
 .faqGrid {
   display: grid;
@@ -598,8 +567,7 @@ a.humanTrustChip:hover svg {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.infoGrid,
-.infoGridCompact {
+.infoGrid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -614,8 +582,7 @@ a.humanTrustChip:hover svg {
   flex-direction: column;
 }
 
-.cardTitle,
-.profileName {
+.cardTitle {
   margin: 0 0 10px;
   font-size: 24px;
   font-weight: 600;
@@ -681,31 +648,47 @@ a.humanTrustChip:hover svg {
   margin: 0;
 }
 
-/* ── Agent Profile Card ────────────────────────────────────── */
-.profileCard {
-  display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 28px;
+.processReassurance {
+  margin-top: 16px;
+  padding: 14px 20px;
+  border-radius: var(--radius-control);
+  background: var(--bg-tint);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
 }
 
-.smallHeadshot {
-  width: 168px;
-  height: 168px;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 50%;
-  border: 3px solid var(--gold-rule);
-  box-shadow: var(--shadow-card);
-}
-
-.profileRole {
-  font-size: 14px;
+.processCallLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  background: var(--pine-soft);
+  border: 1px solid rgba(30, 77, 59, 0.28);
+  color: var(--pine);
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--brass-text);
-  margin-bottom: 10px;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.processCallLink:hover {
+  background: var(--pine);
+  color: #FFFFFF;
+}
+
+.processCallLink svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
 }
 
 /* ── Center & Callout Cards ────────────────────────────────── */
@@ -1184,13 +1167,8 @@ a.humanTrustChip:hover svg {
 
   .heroSplit,
   .infoGrid,
-  .infoGridCompact,
   .twoCol {
     grid-template-columns: 1fr;
-  }
-
-  .humanTrustChips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1205,10 +1183,33 @@ a.humanTrustChip:hover svg {
 
   .section {
     margin-top: 24px;
+    scroll-margin-top: 76px;
   }
 
   .hero {
-    padding: 24px 20px;
+    padding: 20px 18px;
+  }
+
+  .heroTopMeta {
+    gap: 8px 10px;
+  }
+
+  .heroNameCard {
+    padding: 5px 12px 5px 5px;
+    gap: 9px;
+  }
+
+  .heroAvatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .heroAgentName {
+    font-size: 14px;
+  }
+
+  .heroAgentRole {
+    font-size: 12px;
   }
 
   .sectionCard {
@@ -1221,7 +1222,6 @@ a.humanTrustChip:hover svg {
   .callout,
   .videoCard,
   .faqItem,
-  .profileCard,
   .centerCardInner,
   .legalArticle {
     padding: 22px 20px;
@@ -1229,13 +1229,13 @@ a.humanTrustChip:hover svg {
 
   .display {
     margin-top: 12px;
-    font-size: 34px;
+    font-size: 32px;
     line-height: 1.1;
   }
 
   .lead {
     font-size: 17px;
-    margin: 12px 0 10px;
+    margin: 10px 0 8px;
   }
 
   .support {
@@ -1243,7 +1243,7 @@ a.humanTrustChip:hover svg {
   }
 
   .heroActions {
-    margin-top: 18px;
+    margin-top: 16px;
     flex-direction: column;
   }
 
@@ -1253,21 +1253,17 @@ a.humanTrustChip:hover svg {
   }
 
   .pathGrid,
-  .formGrid,
-  .humanTrustChips {
+  .formGrid {
     grid-template-columns: 1fr;
   }
 
-  .profileCard {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 16px;
+  .processReassurance {
+    padding: 14px 16px;
   }
 
-  .smallHeadshot {
-    width: 140px;
-    height: 140px;
-    margin: 0 auto;
+  .processCallLink {
+    width: 100%;
+    justify-content: center;
   }
 
   .videoSection {

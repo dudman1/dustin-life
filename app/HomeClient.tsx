@@ -14,16 +14,6 @@ function ShieldIcon() {
   );
 }
 
-function PinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
-      <circle cx="12" cy="10" r="3" />
-    </svg>
-  );
-}
-
-
 function PhoneIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -48,9 +38,18 @@ export default function HomeClient() {
           <section className={styles.hero}>
             <div className={styles.heroSplit}>
               <div className={styles.heroCopy}>
-                <div className={styles.eyebrow}>
-                  <ShieldIcon />
-                  Licensed Nationwide
+                <div className={styles.heroTopMeta}>
+                  <div className={styles.heroNameCard}>
+                    <img className={styles.heroAvatar} src="/headshot.jpg" alt="Dustin McCormick" />
+                    <div>
+                      <div className={styles.heroAgentName}>Dustin McCormick</div>
+                      <div className={styles.heroAgentRole}>Licensed Life Insurance Agent · Troy, MI</div>
+                    </div>
+                  </div>
+                  <div className={styles.eyebrow}>
+                    <ShieldIcon />
+                    Licensed Nationwide
+                  </div>
                 </div>
                 <h1 className={styles.display}>Let&apos;s Figure Out What You <em className={styles.heroAccent}>Actually</em> Need</h1>
                 <p className={styles.lead}>
@@ -76,30 +75,6 @@ export default function HomeClient() {
                   <li className={styles.heroChecklistItem}><CheckIcon />No obligation to buy</li>
                 </ul>
               </aside>
-            </div>
-          </section>
-
-          <section className={`${styles.section} ${styles.humanTrustStrip}`} aria-label="Why people trust working with Dustin">
-            <div className={styles.humanTrustInner}>
-              <p className={styles.humanTrustLead}>Real people. Honest process. No chatbots.</p>
-              <div className={styles.humanTrustChips}>
-                <div className={styles.humanTrustChip}>
-                  <ShieldIcon />
-                  <span>Licensed independent agent</span>
-                </div>
-                <div className={styles.humanTrustChip}>
-                  <CheckIcon />
-                  <span>Talk to a real person — no chatbots</span>
-                </div>
-                <a className={styles.humanTrustChip} href={`tel:${CONTACT_PHONE_TEL}`}>
-                  <PhoneIcon />
-                  <span>Call {CONTACT_PHONE_DISPLAY}</span>
-                </a>
-                <div className={styles.humanTrustChip}>
-                  <PinIcon />
-                  <span>Clear next steps, no pressure</span>
-                </div>
-              </div>
             </div>
           </section>
 
@@ -147,8 +122,8 @@ export default function HomeClient() {
                 <div className={styles.eyebrow}>How it works</div>
                 <h2 className={styles.sectionTitle}>A calm process with a real expert guiding you.</h2>
                 <p className={styles.sectionIntro}>
-                  This is not an automated bind-online funnel. You choose a path, share a little context,
-                  talk options through with Dustin, and decide when you are ready.
+                  I help families nationwide compare life insurance options with a straightforward process,
+                  honest answers, and no captive carrier agenda.
                 </p>
               </div>
 
@@ -163,62 +138,25 @@ export default function HomeClient() {
                 <li className={styles.processStep}>
                   <span className={styles.processNum} aria-hidden="true">2</span>
                   <div>
-                    <h3 className={styles.cardTitle}>Share a bit about your situation</h3>
-                    <p className={styles.cardText}>A short free assessment covers the basics so the conversation starts in the right place — not a hard sell.</p>
+                    <h3 className={styles.cardTitle}>Talk through options with Dustin</h3>
+                    <p className={styles.cardText}>I work independently, which means I can help you compare carriers instead of forcing one preset answer. You get a straightforward explanation of what the policy does, what it costs, and what to watch for.</p>
                   </div>
                 </li>
                 <li className={styles.processStep}>
                   <span className={styles.processNum} aria-hidden="true">3</span>
-                  <div>
-                    <h3 className={styles.cardTitle}>Talk through options with Dustin</h3>
-                    <p className={styles.cardText}>Compare carriers and tradeoffs with a licensed independent agent who can explain what fits and what does not.</p>
-                  </div>
-                </li>
-                <li className={styles.processStep}>
-                  <span className={styles.processNum} aria-hidden="true">4</span>
                   <div>
                     <h3 className={styles.cardTitle}>Decide when you are ready</h3>
                     <p className={styles.cardText}>No pressure and no obligation. Move forward only if the coverage and the timing make sense for you.</p>
                   </div>
                 </li>
               </ol>
-            </div>
-          </section>
 
-          <section className={styles.section}>
-            <div className={styles.profileCard}>
-              <img className={styles.smallHeadshot} src="/headshot.jpg" alt="Dustin McCormick" />
-              <div>
-                <h3 className={styles.profileName}>Dustin McCormick</h3>
-                <div className={styles.profileRole}>Licensed Life Insurance Agent</div>
-                <p className={styles.cardText}>
-                  I help families nationwide compare life insurance options with a straightforward process,
-                  honest answers, and no captive carrier agenda.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className={styles.section}>
-            <div className={styles.sectionCard}>
-              <div className={styles.sectionHead}>
-                <div className={styles.eyebrow}>How I help</div>
-                <h2 className={styles.sectionTitle}>Clear guidance, not a hard sell.</h2>
-              </div>
-
-              <div className={styles.infoGridCompact}>
-                <article className={styles.infoCard}>
-                  <h3 className={styles.cardTitle}>Compare options</h3>
-                  <p className={styles.cardText}>I work independently, which means I can help you compare carriers instead of forcing one preset answer.</p>
-                </article>
-                <article className={styles.infoCard}>
-                  <h3 className={styles.cardTitle}>Keep it simple</h3>
-                  <p className={styles.cardText}>You get a straightforward explanation of what the policy does, what it costs, and what to watch for.</p>
-                </article>
-                <article className={styles.infoCard}>
-                  <h3 className={styles.cardTitle}>Move at your pace</h3>
-                  <p className={styles.cardText}>Ask questions, review options, and decide when you are ready. No pressure, no obligation.</p>
-                </article>
+              <div className={styles.processReassurance}>
+                <span>Real people. Honest process. No chatbots.</span>
+                <a className={styles.processCallLink} href={`tel:${CONTACT_PHONE_TEL}`}>
+                  <PhoneIcon />
+                  <span>Call {CONTACT_PHONE_DISPLAY}</span>
+                </a>
               </div>
             </div>
           </section>
@@ -226,7 +164,6 @@ export default function HomeClient() {
           <AssessmentForm />
         </div>
       </main>
-
     </SiteChrome>
   );
 }
