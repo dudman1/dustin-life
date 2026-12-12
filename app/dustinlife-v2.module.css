@@ -324,7 +324,7 @@
 .infoCard,
 .formCard,
 .callout,
-.faqItem {
+.faqClosingCard {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
@@ -343,7 +343,8 @@
 }
 
 .formCard,
-.callout {
+.callout,
+.faqClosingCard {
   padding: 32px;
 }
 
@@ -379,7 +380,7 @@
 .cardTitle,
 .footerName,
 .intentionalTitle,
-.faqQuestion,
+.faqGroupTitle,
 .heroChecklistHeader {
   font-family: var(--font-playfair), Georgia, serif;
   color: var(--ink-primary);
@@ -577,8 +578,7 @@
 /* ── Grids & Cards ─────────────────────────────────────────── */
 .pathGrid,
 .infoGrid,
-.twoCol,
-.faqGrid {
+.twoCol {
   display: grid;
   gap: 20px;
 }
@@ -934,22 +934,103 @@
   text-align: center;
 }
 
-/* ── FAQ ───────────────────────────────────────────────────── */
-.faqGrid {
-  max-width: 820px;
+/* ── FAQ Accordion ─────────────────────────────────────────── */
+.faqColumn {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.faqGroups {
+  display: grid;
+  gap: 32px;
+}
+
+.faqGroup {
+  display: grid;
+  gap: 12px;
+}
+
+.faqGroupTitle {
   margin: 0;
-  gap: 16px;
-}
-
-.faqItem {
-  padding: 24px 28px;
-}
-
-.faqQuestion {
-  margin: 0 0 10px;
-  font-size: 22px;
+  font-size: clamp(22px, 2.6vw, 28px);
   font-weight: 600;
-  line-height: 1.24;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.faqAccordionList {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.faqDetails {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.faqDetails:last-child {
+  border-bottom: none;
+}
+
+.faqSummary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 16px 24px;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary:hover {
+  background: var(--bg-canvas);
+  color: var(--pine);
+}
+
+.faqSummary:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: -3px;
+}
+
+.faqSummary svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--pine);
+  transition: transform 0.2s ease;
+}
+
+.faqDetails[open] > .faqSummary {
+  color: var(--pine);
+}
+
+.faqDetails[open] > .faqSummary svg {
+  transform: rotate(180deg);
+}
+
+.faqAnswer {
+  margin: 0;
+  padding: 0 24px 20px;
+  max-width: 64ch;
+  color: var(--ink-body);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.faqClosingCard {
+  width: 100%;
 }
 
 /* ── Legal Articles ────────────────────────────────────────── */
@@ -1245,10 +1326,20 @@
   .infoCard,
   .formCard,
   .callout,
-  .faqItem,
+  .faqClosingCard,
   .centerCardInner,
   .legalArticle {
     padding: 22px 20px;
+  }
+
+  .faqSummary {
+    padding: 15px 18px;
+    font-size: 16.5px;
+  }
+
+  .faqAnswer {
+    padding: 0 18px 18px;
+    font-size: 16.5px;
   }
 
   .display {
