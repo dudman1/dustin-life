@@ -854,6 +854,18 @@
   padding-left: 34px;
 }
 
+.inputError {
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 6px 0 0;
+}
+
+.input[aria-invalid="true"],
+.select[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
 .error {
   margin-top: 14px;
   padding: 12px 14px;

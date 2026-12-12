@@ -5,6 +5,16 @@ import { useState } from "react";
 import Link from "next/link";
 import styles from "@/app/dustinlife-v2.module.css";
 
+const FIELD_KEYS = ["name", "email", "phone", "state"] as const;
+type FieldKey = (typeof FIELD_KEYS)[number];
+
+const FIELD_MESSAGES: Record<FieldKey, string> = {
+  name: "Please enter your full name.",
+  email: "Please enter your email address.",
+  phone: "Please enter your phone number.",
+  state: "Please select your state.",
+};
+
 const STATES = [
   "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
   "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
@@ -26,15 +36,35 @@ export default function AssessmentForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [checkboxError, setCheckboxError] = useState({ sms: false, terms: false });
+  const [fieldError, setFieldError] = useState<Record<FieldKey, boolean>>({ name: false, email: false, phone: false, state: false });
+
+  const clearFieldError = (key: FieldKey) => {
+    setFieldError((p) => (p[key] ? { ...p, [key]: false } : p));
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
     setCheckboxError({ sms: false, terms: false });
 
+    // Same rule the server applies: each of the four fields must be non-empty after trimming.
+    const missing: Record<FieldKey, boolean> = {
+      name: !formState.name.trim(),
+      email: !formState.email.trim(),
+      phone: !formState.phone.trim(),
+      state: !formState.state.trim(),
+    };
+    setFieldError(missing);
+    const firstMissing = FIELD_KEYS.find((key) => missing[key]);
+
     let valid = true;
     if (!formState.smsConsent) { setCheckboxError((p) => ({ ...p, sms: true })); valid = false; }
     if (!formState.termsConsent) { setCheckboxError((p) => ({ ...p, terms: true })); valid = false; }
+    if (firstMissing) {
+      setError("Please fill in every field to continue.");
+      document.getElementById(`form-${firstMissing}`)?.focus();
+      return;
+    }
     if (!valid) {
       setError("Please accept both consent checkboxes to continue.");
       return;
@@ -73,24 +103,28 @@ export default function AssessmentForm() {
               <div className={styles.formGrid}>
                 <div>
                   <label className={styles.label} htmlFor="form-name">Full Name</label>
-                  <input id="form-name" name="name" className={styles.input} type="text" required autoComplete="name" value={formState.name} onChange={(e) => setFormState({ ...formState, name: e.target.value })} placeholder="Full name" />
+                  <input id="form-name" name="name" className={styles.input} type="text" required autoComplete="name" aria-invalid={fieldError.name ? true : undefined} aria-describedby={fieldError.name ? "form-name-error" : undefined} value={formState.name} onChange={(e) => { setFormState({ ...formState, name: e.target.value }); clearFieldError("name"); }} placeholder="Full name" />
+                  {fieldError.name ? <p className={styles.inputError} id="form-name-error" role="alert">{FIELD_MESSAGES.name}</p> : null}
                 </div>
                 <div>
                   <label className={styles.label} htmlFor="form-email">Email Address</label>
-                  <input id="form-email" name="email" className={styles.input} type="email" required autoComplete="email" inputMode="email" value={formState.email} onChange={(e) => setFormState({ ...formState, email: e.target.value })} placeholder="you@email.com" />
+                  <input id="form-email" name="email" className={styles.input} type="email" required autoComplete="email" inputMode="email" aria-invalid={fieldError.email ? true : undefined} aria-describedby={fieldError.email ? "form-email-error" : undefined} value={formState.email} onChange={(e) => { setFormState({ ...formState, email: e.target.value }); clearFieldError("email"); }} placeholder="you@email.com" />
+                  {fieldError.email ? <p className={styles.inputError} id="form-email-error" role="alert">{FIELD_MESSAGES.email}</p> : null}
                 </div>
                 <div>
                   <label className={styles.label} htmlFor="form-phone">Phone Number</label>
-                  <input id="form-phone" name="phone" className={styles.input} type="tel" required autoComplete="tel" inputMode="tel" value={formState.phone} onChange={(e) => setFormState({ ...formState, phone: e.target.value })} placeholder="(248) 555-0100" />
+                  <input id="form-phone" name="phone" className={styles.input} type="tel" required autoComplete="tel" inputMode="tel" aria-invalid={fieldError.phone ? true : undefined} aria-describedby={fieldError.phone ? "form-phone-error" : undefined} value={formState.phone} onChange={(e) => { setFormState({ ...formState, phone: e.target.value }); clearFieldError("phone"); }} placeholder="(248) 555-0100" />
+                  {fieldError.phone ? <p className={styles.inputError} id="form-phone-error" role="alert">{FIELD_MESSAGES.phone}</p> : null}
                 </div>
                 <div>
                   <label className={styles.label} htmlFor="form-state">State</label>
-                  <select id="form-state" name="state" className={styles.select} required autoComplete="address-level1" value={formState.state} onChange={(e) => setFormState({ ...formState, state: e.target.value })}>
+                  <select id="form-state" name="state" className={styles.select} required autoComplete="address-level1" aria-invalid={fieldError.state ? true : undefined} aria-describedby={fieldError.state ? "form-state-error" : undefined} value={formState.state} onChange={(e) => { setFormState({ ...formState, state: e.target.value }); clearFieldError("state"); }}>
                     <option value="" disabled>Select your state</option>
                     {STATES.map((state) => (
                       <option key={state} value={state}>{state}</option>
                     ))}
                   </select>
+                  {fieldError.state ? <p className={styles.inputError} id="form-state-error" role="alert">{FIELD_MESSAGES.state}</p> : null}
                 </div>
               </div>
 
