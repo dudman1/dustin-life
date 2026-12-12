@@ -280,7 +280,7 @@ export default function FinalExpenseClient() {
               {!heroImageFailed ? (
                 <img
                   src="/final-expense-hero.jpg"
-                  alt="Dustin McCormick — Licensed Insurance Agent"
+                  alt="Smiling older couple walking hand-in-hand on a sunny beach with two young grandchildren"
                   className="hero-img"
                   onError={() => setHeroImageFailed(true)}
                 />
@@ -291,7 +291,7 @@ export default function FinalExpenseClient() {
               </div>
               <div className="agent-card">
                 {!agentAvatarFailed ? (
-                  <img src="https://dustinlife.com/headshot.jpg" alt="Dustin McCormick" className="agent-avatar" onError={() => setAgentAvatarFailed(true)} />
+                  <img src="/headshot.jpg" alt="Dustin McCormick" className="agent-avatar" onError={() => setAgentAvatarFailed(true)} />
                 ) : null}
                 <div>
                   <div className="agent-card-name">Dustin McCormick</div>
@@ -310,136 +310,6 @@ export default function FinalExpenseClient() {
               <span className="carrier-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg>Timelines vary by carrier</span>
             </div>
           </div>
-        </div>
-
-        <section className="problem">
-          <div className="problem-inner">
-            <span className="section-label">The Reality</span>
-            <h2 className="section-title">The average funeral costs far more than most families expect</h2>
-            <div className="stat-row">
-              <div className="stat-box">
-                <div className="amount">$255</div>
-                <div className="label">Social Security<br />Death Benefit</div>
-              </div>
-              <div className="stat-vs">vs.</div>
-              <div className="stat-box highlight">
-                <div className="amount">$9,995+</div>
-                <div className="label">Median Funeral<br />Cost (2025)</div>
-              </div>
-            </div>
-            <p className="problem-text">That gap, thousands of dollars, often falls on grieving families without warning. Final expense coverage is designed to help close it, so the people you love aren&apos;t left with a bill they never planned for.</p>
-          </div>
-        </section>
-
-        <section className="explainer" id="what-is">
-          <div className="section-inner">
-            <span className="section-label">Understanding Coverage</span>
-            <h2 className="section-title">Everything you need to know</h2>
-            <div className="explainer-grid">
-              <div className="explainer-card">
-                <div className="explainer-num">1</div>
-                <h3>What is final expense insurance?</h3>
-                <p>Final expense insurance is a whole life policy designed to help cover funeral costs, outstanding medical bills, and other end-of-life expenses. Coverages range from $5,000 to $100,000.</p>
-              </div>
-              <div className="explainer-card">
-                <div className="explainer-num">2</div>
-                <h3>How does it work?</h3>
-                <p>You pay a monthly premium and your beneficiary receives a lump-sum death benefit when you pass. Death benefits are generally paid income-tax-free to beneficiaries; consult a tax professional. They can use it for funeral costs, debts, or anything else, no restrictions.</p>
-              </div>
-              <div className="explainer-card">
-                <div className="explainer-num">3</div>
-                <h3>How much do I need?</h3>
-                <p>Most families choose $10,000 to $15,000 to cover a basic funeral and final expenses. Many whole-life final expense policies have level premiums; terms vary by policy.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="how" id="how-it-works">
-          <div className="section-inner">
-            <span className="section-label">Simple Process</span>
-            <h2 className="section-title">Getting covered is easier than you think</h2>
-            <div className="how-steps">
-              <div className="how-step">
-                <div className="how-step-num">1</div>
-                <div>
-                  <h3>Request your free quote</h3>
-                  <p>Fill out the short form below. Takes about 2 minutes. No obligation, ever.</p>
-                </div>
-              </div>
-              <div className="how-step">
-                <div className="how-step-num">2</div>
-                <div>
-                  <h3>I shop multiple carriers for you</h3>
-                  <p>As an independent agent, I work for you, not one insurance company. I&apos;ll compare options and walk you through every one. No pressure.</p>
-                </div>
-              </div>
-              <div className="how-step">
-                <div className="how-step-num">3</div>
-                <div>
-                  <h3>Get covered</h3>
-                  <p>Once you choose a plan, I handle the paperwork. Timing depends on the carrier and underwriting. No medical exam required.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="agent-section">
-          <div className="agent-inner">
-            {!agentPhotoFailed ? (
-              <img src="/headshot.jpg" alt="Dustin McCormick" className="agent-photo" onError={() => setAgentPhotoFailed(true)} />
-            ) : null}
-            <div>
-              <div className="agent-name">Dustin McCormick</div>
-              <div className="agent-title">Licensed Independent Agent</div>
-              <p className="agent-bio">I&apos;m an independent agent, not captive to any one carrier. That means I work for you, not an insurance company. I&apos;ll shop the market, explain what actually matters, and help you find coverage that fits your life and your budget.</p>
-            </div>
-          </div>
-        </div>
-
-        <section className="faq" id="faq">
-          <div className="section-inner">
-            <span className="section-label">Common Questions</span>
-            <h2 className="section-title">Questions people ask before getting covered</h2>
-            <div className="faq-list">
-              {[
-                {
-                  q: "Do I qualify if I have health problems?",
-                  a: "Qualification varies by carrier and health history. Many plans use a health questionnaire, no medical exam required. Even if you've been declined for other types of insurance, there are options designed specifically for people with health conditions.",
-                },
-                {
-                  q: "How much does it cost?",
-                  a: "Cost depends on your age, health, state, and the coverage amount you choose. Many whole-life final expense policies have level premiums; terms vary by policy. Get a free quote to see what's available for your specific situation.",
-                },
-                {
-                  q: "How fast can I get covered?",
-                  a: "Most policies can be issued within a few days. There's no waiting for doctor appointments or lab results. In many cases, coverage can begin almost immediately after your application is approved.",
-                },
-                {
-                  q: "Is this the same as life insurance?",
-                  a: "Final expense insurance is a type of whole life insurance, meaning it doesn't expire and builds cash value over time. The main difference is it's designed for smaller coverage amounts ($5,000–$25,000) with a simplified application process and no medical exam.",
-                },
-              ].map((item, index) => {
-                const isOpen = faqOpen === index;
-                return (
-                  <div className={`faq-item${isOpen ? " open" : ""}`} key={item.q}>
-                    <button className="faq-q" onClick={() => setFaqOpen(isOpen ? null : index)}>
-                      {item.q}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9" /></svg>
-                    </button>
-                    <div className="faq-a">{item.a}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <div className="cta-section">
-          <h2>Give your family peace of mind.</h2>
-          <p>Coverage that&apos;s affordable, simple, and built to last.</p>
-          <a href="#get-quote" className="btn-white" onClick={handleQuoteLinkClick}>Get My Free Quote</a>
         </div>
 
         <section className="form-section">
@@ -584,6 +454,136 @@ export default function FinalExpenseClient() {
             )}
           </div>
         </section>
+
+        <section className="problem">
+          <div className="problem-inner">
+            <span className="section-label">The Reality</span>
+            <h2 className="section-title">The average funeral costs far more than most families expect</h2>
+            <div className="stat-row">
+              <div className="stat-box">
+                <div className="amount">$255</div>
+                <div className="label">Social Security<br />Death Benefit</div>
+              </div>
+              <div className="stat-vs">vs.</div>
+              <div className="stat-box highlight">
+                <div className="amount">$9,995+</div>
+                <div className="label">Median Funeral<br />Cost (2025)</div>
+              </div>
+            </div>
+            <p className="problem-text">That gap, thousands of dollars, often falls on grieving families without warning. Final expense coverage is designed to help close it, so the people you love aren&apos;t left with a bill they never planned for.</p>
+          </div>
+        </section>
+
+        <section className="explainer" id="what-is">
+          <div className="section-inner">
+            <span className="section-label">Understanding Coverage</span>
+            <h2 className="section-title">Everything you need to know</h2>
+            <div className="explainer-grid">
+              <div className="explainer-card">
+                <div className="explainer-num">1</div>
+                <h3>What is final expense insurance?</h3>
+                <p>Final expense insurance is a whole life policy designed to help cover funeral costs, outstanding medical bills, and other end-of-life expenses. Coverages range from $5,000 to $100,000.</p>
+              </div>
+              <div className="explainer-card">
+                <div className="explainer-num">2</div>
+                <h3>How does it work?</h3>
+                <p>You pay a monthly premium and your beneficiary receives a lump-sum death benefit when you pass. Death benefits are generally paid income-tax-free to beneficiaries; consult a tax professional. They can use it for funeral costs, debts, or anything else, no restrictions.</p>
+              </div>
+              <div className="explainer-card">
+                <div className="explainer-num">3</div>
+                <h3>How much do I need?</h3>
+                <p>Most families choose $10,000 to $15,000 to cover a basic funeral and final expenses. Many whole-life final expense policies have level premiums; terms vary by policy.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="how" id="how-it-works">
+          <div className="section-inner">
+            <span className="section-label">Simple Process</span>
+            <h2 className="section-title">Getting covered is easier than you think</h2>
+            <div className="how-steps">
+              <div className="how-step">
+                <div className="how-step-num">1</div>
+                <div>
+                  <h3>Request your free quote</h3>
+                  <p>Fill out the short form above. Takes about 2 minutes. No obligation, ever.</p>
+                </div>
+              </div>
+              <div className="how-step">
+                <div className="how-step-num">2</div>
+                <div>
+                  <h3>I shop multiple carriers for you</h3>
+                  <p>As an independent agent, I work for you, not one insurance company. I&apos;ll compare options and walk you through every one. No pressure.</p>
+                </div>
+              </div>
+              <div className="how-step">
+                <div className="how-step-num">3</div>
+                <div>
+                  <h3>Get covered</h3>
+                  <p>Once you choose a plan, I handle the paperwork. Timing depends on the carrier and underwriting. No medical exam required.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="agent-section">
+          <div className="agent-inner">
+            {!agentPhotoFailed ? (
+              <img src="/headshot.jpg" alt="Dustin McCormick" className="agent-photo" onError={() => setAgentPhotoFailed(true)} />
+            ) : null}
+            <div>
+              <div className="agent-name">Dustin McCormick</div>
+              <div className="agent-title">Licensed Independent Agent</div>
+              <p className="agent-bio">I&apos;m an independent agent, not captive to any one carrier. That means I work for you, not an insurance company. I&apos;ll shop the market, explain what actually matters, and help you find coverage that fits your life and your budget.</p>
+            </div>
+          </div>
+        </div>
+
+        <section className="faq" id="faq">
+          <div className="section-inner">
+            <span className="section-label">Common Questions</span>
+            <h2 className="section-title">Questions people ask before getting covered</h2>
+            <div className="faq-list">
+              {[
+                {
+                  q: "Do I qualify if I have health problems?",
+                  a: "Qualification varies by carrier and health history. Many plans use a health questionnaire, no medical exam required. Even if you've been declined for other types of insurance, there are options designed specifically for people with health conditions.",
+                },
+                {
+                  q: "How much does it cost?",
+                  a: "Cost depends on your age, health, state, and the coverage amount you choose. Many whole-life final expense policies have level premiums; terms vary by policy. Get a free quote to see what's available for your specific situation.",
+                },
+                {
+                  q: "How fast can I get covered?",
+                  a: "Most policies can be issued within a few days. There's no waiting for doctor appointments or lab results. In many cases, coverage can begin almost immediately after your application is approved.",
+                },
+                {
+                  q: "Is this the same as life insurance?",
+                  a: "Final expense insurance is a type of whole life insurance, meaning it doesn't expire and builds cash value over time. The main difference is it's designed for smaller coverage amounts ($5,000–$25,000) with a simplified application process and no medical exam.",
+                },
+              ].map((item, index) => {
+                const isOpen = faqOpen === index;
+                return (
+                  <div className={`faq-item${isOpen ? " open" : ""}`} key={item.q}>
+                    <button className="faq-q" onClick={() => setFaqOpen(isOpen ? null : index)}>
+                      {item.q}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9" /></svg>
+                    </button>
+                    <div className="faq-a">{item.a}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <div className="cta-section">
+          <h2>Give your family peace of mind.</h2>
+          <p>Coverage that&apos;s affordable, simple, and built to last.</p>
+          <a href="#get-quote" className="btn-white" onClick={handleQuoteLinkClick}>Get My Free Quote</a>
+        </div>
 
         <div className="disclaimers">
           <div className="disclaimers-inner">
@@ -750,8 +750,7 @@ export default function FinalExpenseClient() {
         .fe-page .agent-card-name { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.25; }
         .fe-page .agent-card-title { font-size: 13px; color: var(--text-3); margin-top: 2px; line-height: 1.25; }
         @media (max-width: 820px) {
-          .fe-page .hero-inner { grid-template-columns: 1fr; gap: 32px; padding: 24px 16px 36px; }
-          .fe-page .hero-image-wrap { order: -1; }
+          .fe-page .hero-inner { grid-template-columns: 1fr; gap: 28px; padding: 24px 16px 36px; }
           .fe-page .hero-img, .fe-page .hero-img-placeholder { height: 260px; }
           .fe-page .agent-card { left: 12px; bottom: -14px; }
           .fe-page .hero h1 { font-size: 34px; }
