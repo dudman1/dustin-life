@@ -1,5 +1,10 @@
 # IUL intro video source
 
+> **Dec 2026:** the video live on `/indexed-universal-life` is now `public/video/iul-intro-v2.mp4`
+> (with `iul-intro-v2.vtt` and `iul-intro-v2-poster.jpg`), produced outside this repo and dropped in as finished files.
+> Everything below documents the earlier whiteboard version. The render script still writes the old
+> `iul-intro.*` file names, which the page no longer references.
+
 Whiteboard explainer for `/indexed-universal-life`.
 
 ## Generate / regenerate
