@@ -70,6 +70,7 @@ const NAV_ITEMS: { href: string; label: string; current?: NavCurrent; external?:
   { href: "/final-expense", label: "Final Expense", current: "final-expense" },
   { href: "/indexed-universal-life", label: "Indexed Universal Life", current: "iul" },
   { href: "/iul-compass/", label: "IUL Compass", external: true },
+  { href: "/survivor-runway/", label: "Survivor Runway", external: true },
   { href: "/faq", label: "FAQ", current: "faq" },
 ];
 
