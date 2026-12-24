@@ -17,50 +17,10 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What kind of life insurance is right for me?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Start with the goal. Final expense is for burial costs and final bills. IUL is permanent coverage that can also build cash value."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "When should I choose Final Expense vs. Indexed Universal Life?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Final expense if you mainly want funeral costs and final bills covered. IUL if you also want cash value and can commit long term."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I have to commit before talking to Dustin?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Ask your questions first. There is no obligation to buy."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will someone pressure me on a sales call?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. If it's not a fit, we stop there."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I compare multiple options before choosing?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. I'm independent, so we can compare carriers and policies side by side."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you work with only one insurance company?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. I work with multiple carriers."
       }
     },
     {
@@ -105,14 +65,6 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "Why do you ask for SMS consent?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "So I can text you about your inquiry, quotes, and appointments. Consent is not a condition of purchase, message frequency varies, and you can reply STOP anytime."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "What is final expense insurance?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -143,10 +95,6 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     title: "Choosing Coverage",
     items: [
       {
-        q: "What kind of life insurance is right for me?",
-        a: "Start with the goal. Final expense is for burial costs and final bills. IUL is permanent coverage that can also build cash value.",
-      },
-      {
         q: "When should I choose Final Expense vs. Indexed Universal Life?",
         a: "Final expense if you mainly want funeral costs and final bills covered. IUL if you also want cash value and can commit long term.",
       },
@@ -164,14 +112,6 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     title: "Qualifying & Approval",
     items: [
       {
-        q: "Can I compare multiple options before choosing?",
-        a: "Yes. I'm independent, so we can compare carriers and policies side by side.",
-      },
-      {
-        q: "Do you work with only one insurance company?",
-        a: "No. I work with multiple carriers.",
-      },
-      {
         q: "Do I need a medical exam?",
         a: "Not always. Some options only ask health questions. Others may need labs or records.",
       },
@@ -185,14 +125,6 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     title: "Working With Dustin & Privacy",
     items: [
       {
-        q: "Do I have to commit before talking to Dustin?",
-        a: "No. Ask your questions first. There is no obligation to buy.",
-      },
-      {
-        q: "Will someone pressure me on a sales call?",
-        a: "No. If it's not a fit, we stop there.",
-      },
-      {
         q: "How does the free assessment work?",
         a: "Share your contact details and state. I'll review them and follow up with options that may fit. It is not an approval.",
       },
@@ -203,10 +135,6 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
       {
         q: "Is my information sold to marketers?",
         a: "No. It is used to respond to your inquiry and is not sold for third-party marketing lists. See the Privacy Policy for details.",
-      },
-      {
-        q: "Why do you ask for SMS consent?",
-        a: "So I can text you about your inquiry, quotes, and appointments. Consent is not a condition of purchase, message frequency varies, and you can reply STOP anytime.",
       },
       {
         q: "How do I get started?",
