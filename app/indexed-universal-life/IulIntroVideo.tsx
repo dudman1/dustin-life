@@ -1,42 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import styles from "../dustinlife-v2.module.css";
 
 export default function IulIntroVideo() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
 
-  if (!playing) {
-    return (
-      <div className={styles.videoFrame}>
-        <button
-          type="button"
-          className={styles.videoPosterBtn}
-          aria-label="Play 90-second Indexed Universal Life intro video"
-          onClick={() => setPlaying(true)}
-        >
-          <img
-            src="/video/iul-intro-v2-poster.jpg"
-            alt="Diagram showing Indexed Universal Life combines a death benefit and potential cash value"
-            className={styles.videoPosterImg}
-          />
-          <span className={styles.videoPlayBadge} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="7,5 20,12 7,19" />
-            </svg>
-          </span>
-        </button>
-      </div>
-    );
-  }
+  const handlePlay = () => {
+    setPlaying(true);
+    const video = videoRef.current;
+    if (video) {
+      video.muted = false;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    }
+  };
 
   return (
     <div className={styles.videoFrame}>
       <video
-        controls
-        autoPlay
+        ref={videoRef}
+        controls={playing}
         playsInline
-        preload="auto"
+        preload="none"
         poster="/video/iul-intro-v2-poster.jpg"
         className={styles.iulIntroVideo}
       >
@@ -49,6 +38,26 @@ export default function IulIntroVideo() {
           default
         />
       </video>
+
+      {!playing ? (
+        <button
+          type="button"
+          className={styles.videoPosterBtn}
+          aria-label="Play 90-second Indexed Universal Life intro video"
+          onClick={handlePlay}
+        >
+          <img
+            src="/video/iul-intro-v2-poster.jpg"
+            alt="Diagram showing Indexed Universal Life combines a death benefit and potential cash value"
+            className={styles.videoPosterImg}
+          />
+          <span className={styles.videoPlayBadge} aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="7,5 20,12 7,19" />
+            </svg>
+          </span>
+        </button>
+      ) : null}
     </div>
   );
 }
