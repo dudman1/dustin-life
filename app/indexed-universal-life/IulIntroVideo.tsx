@@ -5,6 +5,9 @@ import styles from "../dustinlife-v2.module.css";
 
 const CAPTIONS_SRC = "/video/iul-intro-v2.vtt";
 
+// Runs before React loads, so a tap on a slow connection still starts the video.
+const EARLY_TAP_SCRIPT = `(function(){var f=document.currentScript.parentElement,b=f.querySelector("button"),v=f.querySelector("video");if(!b||!v)return;b.addEventListener("click",function(){v.muted=false;v.controls=true;b.style.visibility="hidden";var p=v.play();if(p&&p.catch)p.catch(function(){})})})()`;
+
 type Cue = { start: number; end: number; text: string };
 
 function toSeconds(stamp: string) {
@@ -39,6 +42,16 @@ export default function IulIntroVideo() {
     return () => {
       active = false;
     };
+  }, []);
+
+  // Pick up a video that an early tap already started.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const onPlay = () => setPlaying(true);
+    video.addEventListener("play", onPlay);
+    if (!video.paused) onPlay();
+    return () => video.removeEventListener("play", onPlay);
   }, []);
 
   // iPhone caption settings can hide native captions, so the page draws its own.
@@ -137,6 +150,7 @@ export default function IulIntroVideo() {
           </span>
         </button>
       ) : null}
+      <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
     </div>
   );
 }
