@@ -11,10 +11,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IUL Compass — Indexed Universal Life Illustration Tool</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon_gold_180.png">
+<link rel="preload" href="/fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/playfair-display-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{
-    font-family:"Playfair Display";font-style:normal;font-weight:700 800;font-display:swap;
+    font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;
+    src:url("/fonts/source-sans-3-latin-wght.woff2") format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:"Playfair Display";font-style:normal;font-weight:500 800;font-display:swap;
     src:url("/fonts/playfair-display-latin-wght.woff2") format("woff2");
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
   }
@@ -28,7 +36,7 @@
     --indigo:#1E4D3B; --indigo-d:#163A2C; --emerald:#1E4D3B; --emerald-d:#1E4D3B;
     --danger:#B42318;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sans:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -96,6 +104,9 @@
     width:100%;min-height:48px;background:#fff;border:1.5px solid var(--line-strong);border-radius:12px;
     color:var(--txt);padding:10px 12px;font-family:var(--mono);font-size:16px;outline:none;
     transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  #lead-form input[type=text],#lead-form input[type=email],#lead-form input[type=tel]{
+    font-family:var(--sans);font-size:17px;
   }
   input:focus{border-color:var(--pine);box-shadow:0 0 0 3px rgba(30,77,59,.16)}
   input[type=range]{width:100%;accent-color:var(--pine);height:28px;background:transparent}
@@ -220,7 +231,7 @@
   .sc-topbar-inner a:hover{text-decoration:underline}
   .sc-header{
     position:sticky;top:0;z-index:40;
-    background:rgba(247,243,236,.96);backdrop-filter:blur(12px);
+    background:rgba(247,243,236,.99);backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
   }
   .sc-nav-row{
@@ -250,7 +261,7 @@
   .sc-mobile-call svg{width:15px;height:15px;flex:0 0 auto}
   .sc-nav-icons{display:inline-flex;align-items:center;gap:8px}
   .sc-nav-icon{
-    display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
+    display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
     border-radius:999px;border:1px solid var(--line);background:#FFFFFF;color:var(--mut);
   }
   .sc-nav-icon:hover{border-color:var(--pine);color:var(--pine);background:var(--pine-soft)}
@@ -290,16 +301,16 @@
     text-transform:uppercase;color:var(--gold-d);
   }
   .sc-footer-address{margin-top:8px;font-size:15px;color:var(--mut)}
-  .sc-footer-phone{display:inline-block;margin-top:4px;color:var(--pine);font-weight:700;text-decoration:none}
+  .sc-footer-phone{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;margin-top:2px;color:var(--pine);font-weight:700;text-decoration:none}
   .sc-footer-phone:hover{text-decoration:underline}
   .sc-footer-links{
-    display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:18px 0;
+    display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin:10px 0 14px;
   }
-  .sc-footer-links a{text-decoration:none;color:var(--txt);font-size:15px;font-weight:600}
+  .sc-footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 8px;text-decoration:none;color:var(--txt);font-size:15px;font-weight:600}
   .sc-footer-links a:hover{color:var(--pine);text-decoration:underline}
   .sc-social-row{display:flex;align-items:center;justify-content:center;gap:12px}
   .sc-social-link{
-    display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
+    display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
     border-radius:999px;color:var(--mut);background:#FFFFFF;border:1px solid var(--line);
   }
   .sc-social-link:hover{border-color:var(--pine);color:var(--pine);background:var(--pine-soft)}
@@ -393,12 +404,12 @@
 <section class="compass-intro">
   <div class="wrap">
     <div class="brandtext">
-      <div class="logo">IUL Compass</div>
-      <div class="subline">Indexed Universal Life — educational projection tool</div>
+      <h1 class="logo">IUL Compass</h1>
+      <div class="subline">Indexed Universal Life · educational projection tool</div>
     </div>
     <p class="lede">Model how indexed universal life cash value and death benefit could evolve over time under simplified,
     level assumptions. Adjust the inputs, review the assumptions table, and request a personalized follow-up.
-    Everything runs locally in your browser.</p>
+    Calculator inputs stay in your browser unless you submit the request form.</p>
   </div>
 </section>
 
@@ -407,7 +418,7 @@
   <!-- ================= INPUTS ================= -->
   <div class="stack">
     <section class="panel">
-      <h2>// Your Profile</h2>
+      <h2>Your Profile</h2>
       <div class="stack">
         <label class="field">
           <div class="lbl"><span class="name">Current age</span><span class="hint">18–80</span></div>
@@ -462,7 +473,7 @@
   <!-- ================= RESULTS ================= -->
   <div class="stack">
     <section class="panel">
-      <h2>// Index Credit Assumptions</h2>
+      <h2>Index Credit Assumptions</h2>
       <div class="tbl-scroll tbl-scroll--assump">
         <div id="assumptions"></div>
       </div>
@@ -474,7 +485,7 @@
     </section>
 
     <section class="panel">
-      <h2>// Projection Results</h2>
+      <h2>Projection Results</h2>
 
       <div class="disclaim">
         <strong>&#9888; Illustration only — not financial advice, not an offer</strong>
@@ -504,7 +515,7 @@
     </section>
 
     <section class="panel">
-      <h2>// Annual Schedule</h2>
+      <h2>Annual Schedule</h2>
       <div class="tbl-scroll">
         <table id="sched">
           <thead>
@@ -517,20 +528,20 @@
     </section>
 
     <section class="panel" id="lead-panel">
-      <h2>// Request My Personalized Illustration</h2>
+      <h2>Request My Personalized Illustration</h2>
       <form id="lead-form" novalidate>
         <div class="lead-grid">
           <label class="field full">
             <div class="lbl"><span class="name">Full name</span></div>
-            <input type="text" id="lead-name" autocomplete="name" placeholder="Jordan Doe">
+            <input type="text" id="lead-name" autocomplete="name" placeholder="Full name">
           </label>
           <label class="field">
             <div class="lbl"><span class="name">Email</span></div>
-            <input type="email" id="lead-email" autocomplete="email" placeholder="you@example.com">
+            <input type="email" id="lead-email" autocomplete="email" placeholder="you@email.com">
           </label>
           <label class="field">
             <div class="lbl"><span class="name">Phone</span></div>
-            <input type="tel" id="lead-phone" autocomplete="tel" placeholder="(555) 010-1234">
+            <input type="tel" id="lead-phone" autocomplete="tel" placeholder="(248) 555-0100">
           </label>
           <div class="full consent">
             <input type="checkbox" id="lead-consent">
@@ -560,8 +571,8 @@
   Actual policy performance depends on insurer-specific charges, crediting methods, caps, participation rates,
   loan provisions, market performance, and factors not modeled here. Indexed Universal Life policies are long-term
   contracts and may lapse if insufficient premiums are paid; a lapse can have tax consequences. Consult a licensed
-  insurance professional before making any decision. This tool is unaffiliated with any insurer and stores data only
-  in your own browser (localStorage).</p>
+  insurance professional before making any decision. This tool is unaffiliated with any insurer. Calculator inputs
+  stay in your browser unless you submit the request form above.</p>
 </section>
 
 <footer class="sc-footer">

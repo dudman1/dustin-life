@@ -95,7 +95,7 @@ export default function AssessmentForm() {
     <section className={styles.section} id="assessment">
       <div className={styles.formShell}>
         <div className={styles.formCard}>
-          <h2 className={styles.sectionTitle}>Get Your Free Assessment</h2>
+          <h2 className={styles.sectionTitle}>Get your free assessment</h2>
           <p className={styles.sectionIntro}>Takes about a minute. No spam. No obligation.</p>
 
           {!submitted ? (
@@ -151,7 +151,7 @@ export default function AssessmentForm() {
               <p className={styles.formDisclosure}>By submitting this form, you are requesting a quote from Dustin McCormick, a licensed independent insurance agent. Your information will be used solely to provide you with insurance options and will not be sold or shared for marketing purposes.</p>
             </form>
           ) : (
-            <p className={styles.success}>Thanks — Dustin will follow up within one business day. No obligation.</p>
+            <p className={styles.success}>Thanks. Dustin will follow up within one business day, with no obligation.</p>
           )}
         </div>
       </div>

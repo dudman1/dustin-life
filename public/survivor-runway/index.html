@@ -33,9 +33,9 @@
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
   }
 
-  /* Tokens match app/globals.css (Warm Michigan Editorial) with parchment #F6F1E8 */
+  /* Tokens match app/globals.css (Warm Michigan Editorial) */
   :root{
-    --bg:#F6F1E8; --bg2:#EFE9DF; --panel:#FFFFFF; --panel2:#FAF7F2;
+    --bg:#F7F3EC; --bg2:#EFE9DF; --panel:#FFFFFF; --panel2:#FAF7F2;
     --line:#DED5C7; --line2:rgba(222,213,199,.7); --line-strong:#CBBFA9;
     --txt:#16201D; --mut:#454D49; --dim:#595F5B;
     --pine:#1E4D3B; --pine-hover:#163A2C; --pine-soft:#E8F0EC;
@@ -73,7 +73,7 @@
   /* ---------- intro ---------- */
   .rw-intro{padding:18px 0 14px;border-bottom:1px solid var(--line)}
   .rw-kicker{font-size:12px;font-weight:700;color:var(--gold-d);letter-spacing:.1em;text-transform:uppercase}
-  .rw-title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:4px}
+  .rw-title-row{display:flex;flex-direction:column;gap:4px;margin-top:4px}
   .rw-intro h1{
     font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;
     color:var(--txt);line-height:1.1;
@@ -197,7 +197,7 @@
   .sc-topbar-inner a:hover{text-decoration:underline}
   .sc-header{
     position:sticky;top:0;z-index:40;
-    background:rgba(246,241,232,.96);backdrop-filter:blur(12px);
+    background:rgba(247,243,236,.99);backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
   }
   .sc-nav-row{
@@ -227,7 +227,7 @@
   .sc-mobile-call svg{width:15px;height:15px;flex:0 0 auto}
   .sc-nav-icons{display:inline-flex;align-items:center;gap:8px}
   .sc-nav-icon{
-    display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
+    display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
     border-radius:999px;border:1px solid var(--line);background:#FFFFFF;color:var(--mut);
   }
   .sc-nav-icon:hover{border-color:var(--pine);color:var(--pine);background:var(--pine-soft)}
@@ -267,16 +267,16 @@
     text-transform:uppercase;color:var(--gold-d);
   }
   .sc-footer-address{margin-top:8px;font-size:15px;color:var(--mut)}
-  .sc-footer-phone{display:inline-block;margin-top:4px;color:var(--pine);font-weight:700;text-decoration:none}
+  .sc-footer-phone{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;margin-top:2px;color:var(--pine);font-weight:700;text-decoration:none}
   .sc-footer-phone:hover{text-decoration:underline}
   .sc-footer-links{
-    display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:18px 0;
+    display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin:10px 0 14px;
   }
-  .sc-footer-links a{text-decoration:none;color:var(--txt);font-size:15px;font-weight:600}
+  .sc-footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 8px;text-decoration:none;color:var(--txt);font-size:15px;font-weight:600}
   .sc-footer-links a:hover{color:var(--pine);text-decoration:underline}
   .sc-social-row{display:flex;align-items:center;justify-content:center;gap:12px}
   .sc-social-link{
-    display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;
+    display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
     border-radius:999px;color:var(--mut);background:#FFFFFF;border:1px solid var(--line);
   }
   .sc-social-link:hover{border-color:var(--pine);color:var(--pine);background:var(--pine-soft)}
@@ -528,14 +528,14 @@
       </div>
 
       <p class="assume-line studio-hide" id="assume-line"></p>
-      <p class="disclosure-line studio-hide">This is a hypothetical illustration for education only, not a quote, illustration, or guarantee. Actual coverage, cost, and eligibility depend on underwriting.</p>
+      <p class="disclosure-line studio-hide">This is a hypothetical estimate for education only, not a quote, policy illustration, or guarantee. Actual coverage, cost, and eligibility depend on underwriting.</p>
       <p class="sr-only" id="rw-live" aria-live="polite"></p>
     </section>
   </main>
 
   <div class="studio-foot studio-only">
     <span id="studio-assume"></span>
-    <b>This is a hypothetical illustration for education only, not a quote, illustration, or guarantee. Actual coverage, cost, and eligibility depend on underwriting.</b>
+    <b>This is a hypothetical estimate for education only, not a quote, policy illustration, or guarantee. Actual coverage, cost, and eligibility depend on underwriting.</b>
   </div>
   <div class="studio-badge studio-only" aria-hidden="true">dustinlife.com</div>
 </div>
@@ -568,7 +568,7 @@
 
 <section class="wrap rw-disclosures" aria-label="Survivor Runway disclosures">
   <div class="h">Important disclosures</div>
-  <p><strong>This is a hypothetical illustration for education only, not a quote, illustration, or guarantee. Actual coverage, cost, and eligibility depend on underwriting.</strong></p>
+  <p><strong>This is a hypothetical estimate for education only, not a quote, policy illustration, or guarantee. Actual coverage, cost, and eligibility depend on underwriting.</strong></p>
   <p>All figures on this page are hypothetical and come from the simplified assumptions listed above. They do not
   describe any specific insurance product, insurer, or investment, and they are not a prediction of future returns
   or inflation. Actual results will differ and can be better or worse than shown. This is not financial, tax, or
@@ -843,11 +843,13 @@
   }
 
   applyPresets();
+  const initialInput = readInputs();
+  updateLabels(initialInput);
+  render(SR.simulate(initialInput));
   startWorker();
   FIELDS.forEach((k) => $('in-' + k).addEventListener('input', schedule));
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(queueDraw).observe($('chart'));
   else window.addEventListener('resize', queueDraw);
-  schedule();
 })();
 </script>
 
