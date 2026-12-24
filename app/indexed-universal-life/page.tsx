@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { CONTACT_PHONE_TEL } from "@/lib/contact";
 import SiteChrome from "@/app/components/SiteChrome";
 import AssessmentForm from "@/app/components/AssessmentForm";
+import IulIntroVideo from "./IulIntroVideo";
 import styles from "../dustinlife-v2.module.css";
 
 export const metadata = pageMetadata({
@@ -31,7 +32,7 @@ export default function IndexedUniversalLifePage() {
                   <ShieldIcon />
                   Indexed Universal Life
                 </div>
-                <h1 className={styles.display}>Indexed Universal Life, without the sales pitch.</h1>
+                <h1 className={styles.display}>Indexed Universal Life, without the sales pitch</h1>
                 <p className={styles.lead}>
                   IUL is permanent life insurance first. The cash value potential is real, but it depends entirely on how the policy is designed and funded. I&apos;ll help you understand whether it actually fits before you commit to anything.
                 </p>
@@ -41,24 +42,7 @@ export default function IndexedUniversalLifePage() {
               </div>
 
               <div className={styles.iulHeroVideo} id="video">
-                <div className={styles.videoFrame}>
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster="/video/iul-intro-v2-poster.jpg"
-                    className={styles.iulIntroVideo}
-                  >
-                    <source src="/video/iul-intro-v2.mp4" type="video/mp4" />
-                    <track
-                      kind="captions"
-                      src="/video/iul-intro-v2.vtt"
-                      srcLang="en"
-                      label="English"
-                      default
-                    />
-                  </video>
-                </div>
+                <IulIntroVideo />
                 <p className={styles.videoDisclaimer}>
                   Hypothetical illustration for education only. Not an offer. Guarantees are subject to the claims-paying ability of the issuing insurer.
                 </p>
@@ -133,14 +117,13 @@ export default function IndexedUniversalLifePage() {
             <div className={styles.centerCard}>
               <div className={styles.centerCardInner}>
                 <div className={styles.eyebrow}>Free calculator</div>
-                <h3 className={styles.intentionalTitle}>See your own numbers with the <span className={styles.intentionalAccent}>IUL Compass</span></h3>
+                <h3 className={styles.intentionalTitle}>See your own numbers with the <span className={`${styles.intentionalAccent} ${styles.nowrap}`}>IUL Compass</span></h3>
                 <p className={styles.cardText}>
-                  Model how IUL cash value and death benefit could evolve under simplified, level assumptions — then
+                  Model how IUL cash value and death benefit could evolve under simplified, level assumptions, then
                   request a personalized illustration. Everything runs locally in your browser.
                 </p>
                 <div className={styles.heroActions}>
                   <a className={styles.primaryLink} href="/iul-compass/">Open IUL Compass</a>
-                  <a className={styles.outlineLink} href="#assessment">Get My Free Assessment</a>
                 </div>
               </div>
             </div>

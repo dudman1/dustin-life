@@ -20,15 +20,15 @@ const faqSchema = {
       "name": "What kind of life insurance is right for me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That depends on what you want the policy to do. Final Expense is built around burial costs and final bills. Indexed Universal Life is a different conversation focused on permanent coverage and cash value potential. If you are unsure, we can start with your goal and narrow from there \u2014 without locking you into one product."
+        "text": "That depends on what you want the policy to do. Final Expense is built around burial costs and final bills. Indexed Universal Life is a different conversation focused on permanent coverage and cash value potential. If you are unsure, start with your goal and Dustin can narrow options from there without locking you into one product."
       }
     },
     {
       "@type": "Question",
-      "name": "When should I choose Final Expense vs Indexed Universal Life?",
+      "name": "When should I choose Final Expense vs. Indexed Universal Life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Choose Final Expense when the main job is helping family cover funeral costs and end-of-life bills with a simpler permanent policy. Explore IUL when you also want to discuss permanent coverage with a cash value component and longer-term design tradeoffs. They solve different problems; one is not automatically better than the other."
+        "text": "Choose Final Expense when the main job is helping your family cover funeral costs and end-of-life bills with a simpler permanent policy. Explore IUL when you also want to discuss permanent coverage with a cash value component and longer-term design tradeoffs. They solve different problems; one is not automatically better than the other."
       }
     },
     {
@@ -68,7 +68,7 @@ const faqSchema = {
       "name": "Do I need a medical exam?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the product, your age, coverage amount, and health history. Some options use simplified underwriting with no exam; others may ask for labs or more information. We will explain what applies to your situation before you apply \u2014 there is no blanket promise that every case skips an exam."
+        "text": "It depends on the product, your age, coverage amount, and health history. Some options use simplified underwriting with no exam; others may ask for labs or more information. Dustin will explain what applies to your situation before you apply. There is no blanket promise that every case skips an exam."
       }
     },
     {
@@ -76,7 +76,7 @@ const faqSchema = {
       "name": "How fast can coverage start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Timelines vary by carrier and underwriting. Some applications move quickly; others take longer if more review is needed. You will get a clear next-step estimate after we look at your situation. We do not advertise guaranteed same-day or instant coverage."
+        "text": "Timelines vary by carrier and underwriting. Some applications move quickly; others take longer if more review is needed. You will get a clear next-step estimate after Dustin reviews your situation. There is no guaranteed same-day or instant coverage claim here."
       }
     },
     {
@@ -84,7 +84,7 @@ const faqSchema = {
       "name": "How does the free assessment work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You share basic contact details and your state so Dustin can follow up. It is a short intake, not an automated approval. After you submit, he reviews what you shared, answers questions, and outlines options that may fit \u2014 still with no obligation."
+        "text": "You share basic contact details and your state so Dustin can follow up. It is a short intake, not an automated approval. After you submit, he reviews what you shared, answers questions, and outlines options that may fit, with no obligation."
       }
     },
     {
@@ -92,7 +92,7 @@ const faqSchema = {
       "name": "Are quotes free, and what happens after I submit a form?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes \u2014 requesting information is free and carries no obligation. After you submit, Dustin reviews what you shared and follows up to answer questions and outline options that may fit."
+        "text": "Yes. Requesting information is free and carries no obligation. After you submit, Dustin reviews what you shared and follows up to answer questions and outline options that may fit."
       }
     },
     {
@@ -108,7 +108,7 @@ const faqSchema = {
       "name": "Why do you ask for SMS consent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SMS consent lets Dustin text about your inquiry, quotes, and appointment follow-ups at the number you provide. Consent is optional to purchase, message frequency varies, and you can reply STOP to opt out anytime. Details are on the form and in the Privacy Policy."
+        "text": "SMS consent lets Dustin text about your inquiry, quotes, and appointment follow-ups at the number you provide. Consent is not a condition of purchase, message frequency varies, and you can reply STOP to opt out anytime. Details are on the form and in the Privacy Policy."
       }
     },
     {
@@ -132,7 +132,7 @@ const faqSchema = {
       "name": "How do I get started?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `Use the free assessment on the homepage, call ${CONTACT_PHONE_DISPLAY}, or send an email and we can start from there.`
+        "text": `Use the free assessment on the homepage, call ${CONTACT_PHONE_DISPLAY}, or send an email and Dustin can take it from there.`
       }
     }
   ]
@@ -144,11 +144,11 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "What kind of life insurance is right for me?",
-        a: "That depends on what you want the policy to do. Final Expense is built around burial costs and final bills. Indexed Universal Life is a different conversation focused on permanent coverage and cash value potential. If you are unsure, we can start with your goal and narrow from there — without locking you into one product.",
+        a: "That depends on what you want the policy to do. Final Expense is built around burial costs and final bills. Indexed Universal Life is a different conversation focused on permanent coverage and cash value potential. If you are unsure, start with your goal and Dustin can narrow options from there without locking you into one product.",
       },
       {
-        q: "When should I choose Final Expense vs Indexed Universal Life?",
-        a: "Choose Final Expense when the main job is helping family cover funeral costs and end-of-life bills with a simpler permanent policy. Explore IUL when you also want to discuss permanent coverage with a cash value component and longer-term design tradeoffs. They solve different problems; one is not automatically better than the other.",
+        q: "When should I choose Final Expense vs. Indexed Universal Life?",
+        a: "Choose Final Expense when the main job is helping your family cover funeral costs and end-of-life bills with a simpler permanent policy. Explore IUL when you also want to discuss permanent coverage with a cash value component and longer-term design tradeoffs. They solve different problems; one is not automatically better than the other.",
       },
       {
         q: "What is final expense insurance?",
@@ -173,11 +173,11 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: "Do I need a medical exam?",
-        a: "It depends on the product, your age, coverage amount, and health history. Some options use simplified underwriting with no exam; others may ask for labs or more information. We will explain what applies to your situation before you apply — there is no blanket promise that every case skips an exam.",
+        a: "It depends on the product, your age, coverage amount, and health history. Some options use simplified underwriting with no exam; others may ask for labs or more information. Dustin will explain what applies to your situation before you apply. There is no blanket promise that every case skips an exam.",
       },
       {
         q: "How fast can coverage start?",
-        a: "Timelines vary by carrier and underwriting. Some applications move quickly; others take longer if more review is needed. You will get a clear next-step estimate after we look at your situation. We do not advertise guaranteed same-day or instant coverage.",
+        a: "Timelines vary by carrier and underwriting. Some applications move quickly; others take longer if more review is needed. You will get a clear next-step estimate after Dustin reviews your situation. There is no guaranteed same-day or instant coverage claim here.",
       },
     ],
   },
@@ -194,11 +194,11 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: "How does the free assessment work?",
-        a: "You share basic contact details and your state so Dustin can follow up. It is a short intake, not an automated approval. After you submit, he reviews what you shared, answers questions, and outlines options that may fit — still with no obligation.",
+        a: "You share basic contact details and your state so Dustin can follow up. It is a short intake, not an automated approval. After you submit, he reviews what you shared, answers questions, and outlines options that may fit, with no obligation.",
       },
       {
         q: "Are quotes free, and what happens after I submit a form?",
-        a: "Yes — requesting information is free and carries no obligation. After you submit, Dustin reviews what you shared and follows up to answer questions and outline options that may fit.",
+        a: "Yes. Requesting information is free and carries no obligation. After you submit, Dustin reviews what you shared and follows up to answer questions and outline options that may fit.",
       },
       {
         q: "Is my information sold to marketers?",
@@ -206,11 +206,11 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: "Why do you ask for SMS consent?",
-        a: "SMS consent lets Dustin text about your inquiry, quotes, and appointment follow-ups at the number you provide. Consent is optional to purchase, message frequency varies, and you can reply STOP to opt out anytime. Details are on the form and in the Privacy Policy.",
+        a: "SMS consent lets Dustin text about your inquiry, quotes, and appointment follow-ups at the number you provide. Consent is not a condition of purchase, message frequency varies, and you can reply STOP to opt out anytime. Details are on the form and in the Privacy Policy.",
       },
       {
         q: "How do I get started?",
-        a: `Use the free assessment on the homepage, call ${CONTACT_PHONE_DISPLAY}, or send an email and we can start from there.`,
+        a: `Use the free assessment on the homepage, call ${CONTACT_PHONE_DISPLAY}, or send an email and Dustin can take it from there.`,
       },
     ],
   },
@@ -249,7 +249,7 @@ export default function FAQPage() {
                   <ShieldIcon />
                   Frequently Asked Questions
                 </div>
-                <h1 className={styles.display}>Straight answers to common questions.</h1>
+                <h1 className={styles.display}>Straight answers to common questions</h1>
                 <p className={styles.lead}>
                   If you&apos;re comparing life insurance options, these are a few of the questions that usually come up first.
                 </p>

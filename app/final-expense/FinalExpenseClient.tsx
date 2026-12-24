@@ -314,7 +314,7 @@ export default function FinalExpenseClient() {
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
                 Final Expense Coverage
               </div>
-              <h1>Help protect your family from an <em>unexpected bill.</em></h1>
+              <h1>Help protect your family from an <em>unexpected bill</em></h1>
               <p className="hero-sub">Final expense insurance helps cover funeral costs, medical bills, and other end-of-life expenses, so your loved ones don&apos;t have to worry about money during one of the hardest moments of their lives.</p>
               <div className="hero-actions">
                 <a href="#get-quote" className="btn-primary" onClick={handleQuoteLinkClick}>Get My Free Quote</a>
@@ -371,7 +371,7 @@ export default function FinalExpenseClient() {
                 <div className="form-steps">
                   <div ref={currentStep === 1 ? activeStepRef : undefined} className={`form-step${currentStep === 1 ? " active" : ""}`} data-step="1">
                     <p className="step-question">What&apos;s your name?</p>
-                    <p className="step-why">So Dustin knows who he&apos;s helping, that&apos;s it.</p>
+                    <p className="step-why">So Dustin knows who he&apos;s helping. That&apos;s it.</p>
                     <div className="input-row">
                       <div className="field">
                       <label className="field-label" htmlFor="fe-first-name">First name</label>
@@ -449,7 +449,7 @@ export default function FinalExpenseClient() {
 
                   <div ref={currentStep === 3 ? activeStepRef : undefined} className={`form-step${currentStep === 3 ? " active" : ""}`} data-step="3">
                     <p className="step-question">When were you born?</p>
-                    <p className="step-why">Your age helps us find the right final expense options and accurate pricing for you.</p>
+                    <p className="step-why">Your age helps me find the right final expense options and accurate pricing for you.</p>
                     <div className="dob-row">
                       <div className="field">
                       <label className="field-label" htmlFor="fe-dob-month">Month</label>
@@ -564,7 +564,7 @@ export default function FinalExpenseClient() {
                   <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
                 </div>
                 <h2 className="confirm-title">You&apos;re all set!</h2>
-                <p className="confirm-sub">Dustin will personally reach out within one business day to walk you through your options, no pressure, no obligation.</p>
+                <p className="confirm-sub">Dustin will personally reach out within one business day to walk you through your options. No pressure, no obligation.</p>
                 <p style={{ fontSize: "13px", color: "var(--text-3)", marginBottom: "12px" }}>Want to talk sooner? Call directly:</p>
                 <a href={`tel:${CONTACT_PHONE_TEL}`} className="confirm-phone">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.21 2.36 2 2 0 012.22.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.37a16 16 0 006.72 6.72l1.56-1.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" /></svg>
@@ -602,17 +602,17 @@ export default function FinalExpenseClient() {
               <div className="explainer-card">
                 <div className="explainer-num">1</div>
                 <h3>What is final expense insurance?</h3>
-                <p>Final expense insurance is a whole life policy designed to help cover funeral costs, outstanding medical bills, and other end-of-life expenses. Coverages range from $5,000 to $100,000.</p>
+                <p>Final expense insurance is a whole life policy designed to help cover funeral costs, outstanding medical bills, and other end-of-life expenses. Coverage amounts typically range from $5,000 to $100,000 depending on age and carrier.</p>
               </div>
               <div className="explainer-card">
                 <div className="explainer-num">2</div>
                 <h3>How does it work?</h3>
-                <p>You pay a monthly premium and your beneficiary receives a lump-sum death benefit when you pass. Death benefits are generally paid income-tax-free to beneficiaries; consult a tax professional. They can use it for funeral costs, debts, or anything else, no restrictions.</p>
+                <p>You pay a monthly premium and your beneficiary receives a lump-sum death benefit when you pass. Death benefits are generally paid income-tax-free to beneficiaries; consult a tax professional. They can use it for funeral costs, debts, or anything else with no restrictions.</p>
               </div>
               <div className="explainer-card">
                 <div className="explainer-num">3</div>
                 <h3>How much do I need?</h3>
-                <p>Most families choose $10,000 to $15,000 to cover a basic funeral and final expenses. Many whole-life final expense policies have level premiums; terms vary by policy.</p>
+                <p>Most families choose $10,000 to $15,000 to cover a basic funeral and final expenses. Many whole life final expense policies have level premiums; terms vary by policy.</p>
               </div>
             </div>
           </div>
@@ -669,11 +669,11 @@ export default function FinalExpenseClient() {
               {[
                 {
                   q: "Do I qualify if I have health problems?",
-                  a: "Qualification varies by carrier and health history. Many plans use a health questionnaire, no medical exam required. Even if you've been declined for other types of insurance, there are options designed specifically for people with health conditions.",
+                  a: "Qualification varies by carrier and health history. Many plans use a health questionnaire with no medical exam required. Even if you've been declined for other types of insurance, there are options designed specifically for people with health conditions.",
                 },
                 {
                   q: "How much does it cost?",
-                  a: "Cost depends on your age, health, state, and the coverage amount you choose. Many whole-life final expense policies have level premiums; terms vary by policy. Get a free quote to see what's available for your specific situation.",
+                  a: "Cost depends on your age, health, state, and the coverage amount you choose. Many whole life final expense policies have level premiums; terms vary by policy. Get a free quote to see what's available for your specific situation.",
                 },
                 {
                   q: "How fast can I get covered?",
@@ -681,7 +681,7 @@ export default function FinalExpenseClient() {
                 },
                 {
                   q: "Is this the same as life insurance?",
-                  a: "Final expense insurance is a type of whole life insurance, meaning it doesn't expire and builds cash value over time. The main difference is it's designed for smaller coverage amounts ($5,000–$25,000) with a simplified application process and no medical exam.",
+                  a: "Final expense insurance is a type of whole life insurance, meaning it doesn't expire and builds cash value over time. The main difference is it's designed for smaller coverage amounts (often $5,000 to $25,000, with higher amounts available depending on age and carrier) with a simplified application process and no medical exam.",
                 },
               ].map((item, index) => {
                 const isOpen = faqOpen === index;
@@ -700,7 +700,7 @@ export default function FinalExpenseClient() {
         </section>
 
         <div className="cta-section">
-          <h2>Give your family peace of mind.</h2>
+          <h2>Give your family peace of mind</h2>
           <p>Coverage that&apos;s affordable, simple, and built to last.</p>
           <a href="#get-quote" className="btn-white" onClick={handleQuoteLinkClick}>Get My Free Quote</a>
         </div>
@@ -845,18 +845,15 @@ export default function FinalExpenseClient() {
         .fe-page .hero-img-placeholder svg { width: 48px; height: 48px; stroke: var(--text-3); fill: none; stroke-width: 1.25; }
         .fe-page .hero-img-placeholder span { font-size: 14px; color: var(--text-3); }
         .fe-page .agent-card {
-          position: absolute;
-          bottom: -16px;
-          left: -16px;
+          margin-top: 14px;
           background: var(--white);
           border: 1px solid var(--border);
           border-radius: var(--radius-control);
           padding: 12px 16px;
-          box-shadow: var(--shadow-lg);
+          box-shadow: var(--shadow);
           display: flex;
           align-items: center;
           gap: 12px;
-          min-width: 224px;
         }
         .fe-page .agent-avatar {
           width: 46px;
@@ -872,7 +869,6 @@ export default function FinalExpenseClient() {
         @media (max-width: 820px) {
           .fe-page .hero-inner { grid-template-columns: 1fr; gap: 28px; padding: 24px 16px 36px; }
           .fe-page .hero-img, .fe-page .hero-img-placeholder { height: 260px; }
-          .fe-page .agent-card { left: 12px; bottom: -14px; }
           .fe-page .hero h1 { font-size: 34px; }
           .fe-page .hero-sub { font-size: 17px; }
           .fe-page .btn-primary { width: 100%; }

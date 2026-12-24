@@ -51,7 +51,7 @@ export default function HomeClient() {
                     Licensed Nationwide
                   </div>
                 </div>
-                <h1 className={styles.display}>Let&apos;s Figure Out What You <em className={styles.heroAccent}>Actually</em> Need</h1>
+                <h1 className={styles.display}>Let&apos;s figure out what you <em className={styles.heroAccent}>actually</em> need</h1>
                 <p className={styles.lead}>
                   I&apos;m an independent life insurance agent, so I can shop options, explain the tradeoffs,
                   and help you choose a policy that makes sense without the pressure.
@@ -67,7 +67,7 @@ export default function HomeClient() {
               </div>
 
               <aside className={styles.heroChecklistCard}>
-                <div className={styles.heroChecklistHeader}>What you can expect.</div>
+                <div className={styles.heroChecklistHeader}>What you can expect</div>
                 <ul className={styles.heroChecklist}>
                   <li className={styles.heroChecklistItem}><CheckIcon />Independent agent, licensed nationwide</li>
                   <li className={styles.heroChecklistItem}><CheckIcon />Final Expense and IUL paths</li>
@@ -82,13 +82,13 @@ export default function HomeClient() {
             <div className={styles.sectionCard}>
               <div className={styles.sectionHead}>
                 <div className={styles.eyebrow}>Start Here</div>
-                <h2 className={styles.sectionTitle}>Choose the kind of help you want.</h2>
+                <h2 className={styles.sectionTitle}>Choose the kind of help you want</h2>
                 <p className={styles.sectionIntro}>Two clear paths, one conversation, zero pressure.</p>
               </div>
 
               <div className={styles.pathGrid}>
                 <article className={styles.pathCard}>
-                  <h3 className={styles.cardTitle}>Cover Burial Expenses</h3>
+                  <h3 className={styles.cardTitle}>Cover burial expenses</h3>
                   <p className={styles.cardText}>Final expense coverage can help protect your family from funeral costs, final bills, and other end-of-life expenses.</p>
                   <ul className={styles.list}>
                     <li>Focused on burial and final expense needs</li>
@@ -101,7 +101,7 @@ export default function HomeClient() {
                 </article>
 
                 <article className={styles.pathCard}>
-                  <h3 className={styles.cardTitle}>Build Cash Value</h3>
+                  <h3 className={styles.cardTitle}>Build cash value</h3>
                   <p className={styles.cardText}>Indexed Universal Life can offer permanent protection with cash value potential when it is designed the right way.</p>
                   <ul className={styles.list}>
                     <li>Understand how IUL really works</li>
@@ -120,7 +120,7 @@ export default function HomeClient() {
             <div className={styles.sectionCard}>
               <div className={styles.sectionHead}>
                 <div className={styles.eyebrow}>How it works</div>
-                <h2 className={styles.sectionTitle}>A calm process with a real expert guiding you.</h2>
+                <h2 className={styles.sectionTitle}>A calm process with a real expert guiding you</h2>
                 <p className={styles.sectionIntro}>
                   I help families nationwide compare life insurance options with a straightforward process,
                   honest answers, and no captive carrier agenda.
