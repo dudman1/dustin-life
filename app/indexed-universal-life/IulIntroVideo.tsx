@@ -1,11 +1,84 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "../dustinlife-v2.module.css";
+
+const CAPTIONS_SRC = "/video/iul-intro-v2.vtt";
+
+type Cue = { start: number; end: number; text: string };
+
+function toSeconds(stamp: string) {
+  return stamp.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+}
+
+function parseVtt(vtt: string): Cue[] {
+  return vtt.replace(/\r/g, "").split(/\n{2,}/).flatMap((block) => {
+    const lines = block.trim().split("\n");
+    const timing = lines.findIndex((line) => line.includes("-->"));
+    if (timing === -1) return [];
+    const [start, end] = lines[timing].split("-->").map((stamp) => toSeconds(stamp.trim().split(" ")[0]));
+    return [{ start, end, text: lines.slice(timing + 1).join(" ") }];
+  });
+}
 
 export default function IulIntroVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [cues, setCues] = useState<Cue[]>([]);
+  const [caption, setCaption] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    fetch(CAPTIONS_SRC)
+      .then((res) => (res.ok ? res.text() : Promise.reject(new Error(String(res.status)))))
+      .then((vtt) => {
+        if (active) setCues(parseVtt(vtt));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // iPhone caption settings can hide native captions, so the page draws its own.
+  // Native captions take over only in fullscreen, where page text can't show.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || cues.length === 0) return;
+
+    const setNative = (on: boolean) => {
+      for (const track of Array.from(video.textTracks)) track.mode = on ? "showing" : "hidden";
+    };
+    const update = () => {
+      const t = video.currentTime;
+      setCaption(cues.find((cue) => t >= cue.start && t < cue.end)?.text ?? "");
+    };
+    const onFullscreen = () => setNative(document.fullscreenElement === video);
+    const onIosEnter = () => setNative(true);
+    const onIosExit = () => setNative(false);
+
+    setNative(false);
+    update();
+    video.addEventListener("timeupdate", update);
+    video.addEventListener("seeked", update);
+    video.addEventListener("webkitbeginfullscreen", onIosEnter);
+    video.addEventListener("webkitendfullscreen", onIosExit);
+    document.addEventListener("fullscreenchange", onFullscreen);
+    return () => {
+      video.removeEventListener("timeupdate", update);
+      video.removeEventListener("seeked", update);
+      video.removeEventListener("webkitbeginfullscreen", onIosEnter);
+      video.removeEventListener("webkitendfullscreen", onIosExit);
+      document.removeEventListener("fullscreenchange", onFullscreen);
+    };
+  }, [cues]);
+
+  // Nudge the page so the caption strip clears the sticky phone bar.
+  const showCaption = playing && cues.length > 0;
+  useEffect(() => {
+    if (showCaption) frameRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [showCaption]);
 
   const handlePlay = () => {
     setPlaying(true);
@@ -20,7 +93,7 @@ export default function IulIntroVideo() {
   };
 
   return (
-    <div className={styles.videoFrame}>
+    <div className={styles.videoFrame} ref={frameRef}>
       <video
         ref={videoRef}
         controls={playing}
@@ -32,12 +105,18 @@ export default function IulIntroVideo() {
         <source src="/video/iul-intro-v2.mp4" type="video/mp4" />
         <track
           kind="captions"
-          src="/video/iul-intro-v2.vtt"
+          src={CAPTIONS_SRC}
           srcLang="en"
           label="English"
           default
         />
       </video>
+
+      {showCaption ? (
+        <p className={styles.videoCaption} data-video-caption>
+          {caption}
+        </p>
+      ) : null}
 
       {!playing ? (
         <button

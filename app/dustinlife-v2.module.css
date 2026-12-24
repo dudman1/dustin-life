@@ -968,6 +968,22 @@
   /* hook for cue scoping */
 }
 
+.videoCaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(2.7em + 16px);
+  margin: 0;
+  padding: 8px 14px;
+  background: var(--ink-primary);
+  color: #F7F3EC;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .videoPosterBtn {
   position: absolute;
   inset: 0;
@@ -1493,10 +1509,20 @@
 
   .videoFrame {
     max-width: 100%;
+    scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   }
 
   .videoFrame video::cue {
     font-size: 0.85rem;
+  }
+
+  .videoCaption {
+    font-size: 16px;
+  }
+
+  /* The sticky bar already carries this button; dropping it lifts the video above the bar */
+  .iulHeroActions {
+    display: none;
   }
 
   .stickyMobileCta {

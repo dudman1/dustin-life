@@ -36,7 +36,7 @@ export default function IndexedUniversalLifePage() {
                 <p className={styles.lead}>
                   IUL is permanent life insurance first. The cash value potential is real, but it depends entirely on how the policy is designed and funded. I&apos;ll help you understand whether it actually fits before you commit to anything.
                 </p>
-                <div className={styles.heroActions}>
+                <div className={`${styles.heroActions} ${styles.iulHeroActions}`}>
                   <a className={styles.primaryLink} href="#assessment">Get My Free Assessment</a>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function IndexedUniversalLifePage() {
                 <h3 className={styles.intentionalTitle}>See your own numbers with the <span className={`${styles.intentionalAccent} ${styles.nowrap}`}>IUL Compass</span></h3>
                 <p className={styles.cardText}>
                   Model how IUL cash value and death benefit could evolve under simplified, level assumptions, then
-                  request a personalized illustration. Everything runs locally in your browser.
+                  request a personalized illustration. Calculator inputs stay in your browser unless you submit the request form.
                 </p>
                 <div className={styles.heroActions}>
                   <a className={styles.primaryLink} href="/iul-compass/">Open IUL Compass</a>

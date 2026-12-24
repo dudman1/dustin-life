@@ -20,7 +20,7 @@ const faqSchema = {
       "name": "What kind of life insurance is right for me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That depends on what you want the policy to do. Final Expense is built around burial costs and final bills. Indexed Universal Life is a different conversation focused on permanent coverage and cash value potential. If you are unsure, start with your goal and Dustin can narrow options from there without locking you into one product."
+        "text": "Start with the goal. Final expense is for burial costs and final bills. IUL is permanent coverage that can also build cash value."
       }
     },
     {
@@ -28,7 +28,7 @@ const faqSchema = {
       "name": "When should I choose Final Expense vs. Indexed Universal Life?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Choose Final Expense when the main job is helping your family cover funeral costs and end-of-life bills with a simpler permanent policy. Explore IUL when you also want to discuss permanent coverage with a cash value component and longer-term design tradeoffs. They solve different problems; one is not automatically better than the other."
+        "text": "Final expense if you mainly want funeral costs and final bills covered. IUL if you also want cash value and can commit long term."
       }
     },
     {
@@ -36,7 +36,7 @@ const faqSchema = {
       "name": "Do I have to commit before talking to Dustin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The goal is to help you understand your options first. There is no obligation to move forward, buy a policy, or stay on a call longer than you want."
+        "text": "No. Ask your questions first. There is no obligation to buy."
       }
     },
     {
@@ -44,7 +44,7 @@ const faqSchema = {
       "name": "Will someone pressure me on a sales call?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Conversations stay educational and paced to you. If something is not a fit, it is okay to stop. You will not get countdown timers, fake scarcity, or hard-close scripts."
+        "text": "No. If it's not a fit, we stop there."
       }
     },
     {
@@ -52,7 +52,7 @@ const faqSchema = {
       "name": "Can I compare multiple options before choosing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. That is one of the advantages of working with an independent agent. You can compare carriers and designs that may fit instead of getting pushed into a single preset answer."
+        "text": "Yes. I'm independent, so we can compare carriers and policies side by side."
       }
     },
     {
@@ -60,7 +60,7 @@ const faqSchema = {
       "name": "Do you work with only one insurance company?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. As an independent agent, Dustin can compare products from multiple carriers rather than steering everyone to a single company."
+        "text": "No. I work with multiple carriers."
       }
     },
     {
@@ -68,7 +68,7 @@ const faqSchema = {
       "name": "Do I need a medical exam?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the product, your age, coverage amount, and health history. Some options use simplified underwriting with no exam; others may ask for labs or more information. Dustin will explain what applies to your situation before you apply. There is no blanket promise that every case skips an exam."
+        "text": "Not always. Some options only ask health questions. Others may need labs or records."
       }
     },
     {
@@ -76,7 +76,7 @@ const faqSchema = {
       "name": "How fast can coverage start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Timelines vary by carrier and underwriting. Some applications move quickly; others take longer if more review is needed. You will get a clear next-step estimate after Dustin reviews your situation. There is no guaranteed same-day or instant coverage claim here."
+        "text": "Timing depends on the carrier and underwriting. Some applications are approved and issued the same day."
       }
     },
     {
@@ -84,7 +84,7 @@ const faqSchema = {
       "name": "How does the free assessment work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You share basic contact details and your state so Dustin can follow up. It is a short intake, not an automated approval. After you submit, he reviews what you shared, answers questions, and outlines options that may fit, with no obligation."
+        "text": "Share your contact details and state. I'll review them and follow up with options that may fit. It is not an approval."
       }
     },
     {
@@ -92,7 +92,7 @@ const faqSchema = {
       "name": "Are quotes free, and what happens after I submit a form?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Requesting information is free and carries no obligation. After you submit, Dustin reviews what you shared and follows up to answer questions and outline options that may fit."
+        "text": "Yes, quotes are free with no obligation. I'll follow up within one business day."
       }
     },
     {
@@ -100,7 +100,7 @@ const faqSchema = {
       "name": "Is my information sold to marketers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Form information is used to respond to your insurance inquiry. It is not sold for third-party marketing lists. See the Privacy Policy for details on how data is handled, including SMS consent rules."
+        "text": "No. It is used to respond to your inquiry and is not sold for third-party marketing lists. See the Privacy Policy for details."
       }
     },
     {
@@ -108,7 +108,7 @@ const faqSchema = {
       "name": "Why do you ask for SMS consent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SMS consent lets Dustin text about your inquiry, quotes, and appointment follow-ups at the number you provide. Consent is not a condition of purchase, message frequency varies, and you can reply STOP to opt out anytime. Details are on the form and in the Privacy Policy."
+        "text": "So I can text you about your inquiry, quotes, and appointments. Consent is not a condition of purchase, message frequency varies, and you can reply STOP anytime."
       }
     },
     {
@@ -116,7 +116,7 @@ const faqSchema = {
       "name": "What is final expense insurance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Final expense coverage is typically a smaller permanent life policy meant to help with funeral costs, medical bills, and other end-of-life expenses so your family is not left scrambling."
+        "text": "A smaller permanent life policy meant to help pay for a funeral, medical bills, and other final costs."
       }
     },
     {
@@ -124,7 +124,7 @@ const faqSchema = {
       "name": "What is indexed universal life (IUL)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "IUL is a form of permanent life insurance with a cash value component that can be credited based on the performance of a market index, subject to caps, floors, and policy charges. It is not a stock market investment, and illustrations are not guarantees."
+        "text": "Permanent life insurance with cash value tied to a market index, subject to caps, floors, and policy charges. It is not a stock market investment, and illustrations are not guarantees."
       }
     },
     {
@@ -132,7 +132,7 @@ const faqSchema = {
       "name": "How do I get started?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `Use the free assessment on the homepage, call ${CONTACT_PHONE_DISPLAY}, or send an email and Dustin can take it from there.`
+        "text": `Fill out the free assessment on the homepage or call ${CONTACT_PHONE_DISPLAY}.`
       }
     }
   ]
@@ -144,19 +144,19 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "What kind of life insurance is right for me?",
-        a: "That depends on what you want the policy to do. Final Expense is built around burial costs and final bills. Indexed Universal Life is a different conversation focused on permanent coverage and cash value potential. If you are unsure, start with your goal and Dustin can narrow options from there without locking you into one product.",
+        a: "Start with the goal. Final expense is for burial costs and final bills. IUL is permanent coverage that can also build cash value.",
       },
       {
         q: "When should I choose Final Expense vs. Indexed Universal Life?",
-        a: "Choose Final Expense when the main job is helping your family cover funeral costs and end-of-life bills with a simpler permanent policy. Explore IUL when you also want to discuss permanent coverage with a cash value component and longer-term design tradeoffs. They solve different problems; one is not automatically better than the other.",
+        a: "Final expense if you mainly want funeral costs and final bills covered. IUL if you also want cash value and can commit long term.",
       },
       {
         q: "What is final expense insurance?",
-        a: "Final expense coverage is typically a smaller permanent life policy meant to help with funeral costs, medical bills, and other end-of-life expenses so your family is not left scrambling.",
+        a: "A smaller permanent life policy meant to help pay for a funeral, medical bills, and other final costs.",
       },
       {
         q: "What is indexed universal life (IUL)?",
-        a: "IUL is a form of permanent life insurance with a cash value component that can be credited based on the performance of a market index, subject to caps, floors, and policy charges. It is not a stock market investment, and illustrations are not guarantees.",
+        a: "Permanent life insurance with cash value tied to a market index, subject to caps, floors, and policy charges. It is not a stock market investment, and illustrations are not guarantees.",
       },
     ],
   },
@@ -165,19 +165,19 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "Can I compare multiple options before choosing?",
-        a: "Yes. That is one of the advantages of working with an independent agent. You can compare carriers and designs that may fit instead of getting pushed into a single preset answer.",
+        a: "Yes. I'm independent, so we can compare carriers and policies side by side.",
       },
       {
         q: "Do you work with only one insurance company?",
-        a: "No. As an independent agent, Dustin can compare products from multiple carriers rather than steering everyone to a single company.",
+        a: "No. I work with multiple carriers.",
       },
       {
         q: "Do I need a medical exam?",
-        a: "It depends on the product, your age, coverage amount, and health history. Some options use simplified underwriting with no exam; others may ask for labs or more information. Dustin will explain what applies to your situation before you apply. There is no blanket promise that every case skips an exam.",
+        a: "Not always. Some options only ask health questions. Others may need labs or records.",
       },
       {
         q: "How fast can coverage start?",
-        a: "Timelines vary by carrier and underwriting. Some applications move quickly; others take longer if more review is needed. You will get a clear next-step estimate after Dustin reviews your situation. There is no guaranteed same-day or instant coverage claim here.",
+        a: "Timing depends on the carrier and underwriting. Some applications are approved and issued the same day.",
       },
     ],
   },
@@ -186,31 +186,31 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "Do I have to commit before talking to Dustin?",
-        a: "No. The goal is to help you understand your options first. There is no obligation to move forward, buy a policy, or stay on a call longer than you want.",
+        a: "No. Ask your questions first. There is no obligation to buy.",
       },
       {
         q: "Will someone pressure me on a sales call?",
-        a: "No. Conversations stay educational and paced to you. If something is not a fit, it is okay to stop. You will not get countdown timers, fake scarcity, or hard-close scripts.",
+        a: "No. If it's not a fit, we stop there.",
       },
       {
         q: "How does the free assessment work?",
-        a: "You share basic contact details and your state so Dustin can follow up. It is a short intake, not an automated approval. After you submit, he reviews what you shared, answers questions, and outlines options that may fit, with no obligation.",
+        a: "Share your contact details and state. I'll review them and follow up with options that may fit. It is not an approval.",
       },
       {
         q: "Are quotes free, and what happens after I submit a form?",
-        a: "Yes. Requesting information is free and carries no obligation. After you submit, Dustin reviews what you shared and follows up to answer questions and outline options that may fit.",
+        a: "Yes, quotes are free with no obligation. I'll follow up within one business day.",
       },
       {
         q: "Is my information sold to marketers?",
-        a: "No. Form information is used to respond to your insurance inquiry. It is not sold for third-party marketing lists. See the Privacy Policy for details on how data is handled, including SMS consent rules.",
+        a: "No. It is used to respond to your inquiry and is not sold for third-party marketing lists. See the Privacy Policy for details.",
       },
       {
         q: "Why do you ask for SMS consent?",
-        a: "SMS consent lets Dustin text about your inquiry, quotes, and appointment follow-ups at the number you provide. Consent is not a condition of purchase, message frequency varies, and you can reply STOP to opt out anytime. Details are on the form and in the Privacy Policy.",
+        a: "So I can text you about your inquiry, quotes, and appointments. Consent is not a condition of purchase, message frequency varies, and you can reply STOP anytime.",
       },
       {
         q: "How do I get started?",
-        a: `Use the free assessment on the homepage, call ${CONTACT_PHONE_DISPLAY}, or send an email and Dustin can take it from there.`,
+        a: `Fill out the free assessment on the homepage or call ${CONTACT_PHONE_DISPLAY}.`,
       },
     ],
   },

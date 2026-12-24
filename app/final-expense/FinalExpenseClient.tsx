@@ -669,19 +669,19 @@ export default function FinalExpenseClient() {
               {[
                 {
                   q: "Do I qualify if I have health problems?",
-                  a: "Qualification varies by carrier and health history. Many plans use a health questionnaire with no medical exam required. Even if you've been declined for other types of insurance, there are options designed specifically for people with health conditions.",
+                  a: "You may. Many plans only ask health questions. If other carriers decline you, I also offer guaranteed issue coverage for ages 50 to 80. The full benefit starts after two years, except for accidental death.",
                 },
                 {
                   q: "How much does it cost?",
-                  a: "Cost depends on your age, health, state, and the coverage amount you choose. Many whole life final expense policies have level premiums; terms vary by policy. Get a free quote to see what's available for your specific situation.",
+                  a: "Your age, health, state, and coverage amount set the price. Get a free quote to see yours.",
                 },
                 {
                   q: "How fast can I get covered?",
-                  a: "Most policies can be issued within a few days. There's no waiting for doctor appointments or lab results. In many cases, coverage can begin almost immediately after your application is approved.",
+                  a: "Timing depends on the carrier and underwriting. Some applications are approved and issued the same day.",
                 },
                 {
                   q: "Is this the same as life insurance?",
-                  a: "Final expense insurance is a type of whole life insurance, meaning it doesn't expire and builds cash value over time. The main difference is it's designed for smaller coverage amounts (often $5,000 to $25,000, with higher amounts available depending on age and carrier) with a simplified application process and no medical exam.",
+                  a: "Yes. It's whole life insurance in smaller amounts, often $5,000 to $25,000. It builds cash value and doesn't expire as long as premiums are paid.",
                 },
               ].map((item, index) => {
                 const isOpen = faqOpen === index;
