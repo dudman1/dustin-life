@@ -915,8 +915,10 @@ async function deliverLead(payload){
 }
 
 function bindLeadForm(){
+  let leadSubmitLocked = false;
   $('lead-form').addEventListener('submit', async ev => {
     ev.preventDefault();
+    if(leadSubmitLocked) return;
     const name = $('lead-name').value.trim();
     const email = $('lead-email').value.trim();
     const phone = $('lead-phone').value.trim();
@@ -933,6 +935,7 @@ function bindLeadForm(){
       return;
     }
     const btn = $('lead-submit');
+    leadSubmitLocked = true;
     btn.disabled = true;
     statusEl.className = 'status busy';
     statusEl.textContent = 'Sending…';
@@ -943,13 +946,18 @@ function bindLeadForm(){
       lead:{ name, email, phone, consent }
     };
     const res = await deliverLead(payload);
-    btn.disabled = false;
     if(res.ok){
+      if(!res.mocked){
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({event: 'generate_lead', form: 'iul_compass'});
+      }
       statusEl.className = 'status ok';
       statusEl.textContent = res.mocked
         ? '✓ Request captured (demo mode — stored locally, no network call made).'
         : '✓ Request sent. A licensed agent will follow up.';
     }else{
+      leadSubmitLocked = false;
+      btn.disabled = false;
       statusEl.className = 'status err';
       statusEl.textContent = '⚠ Send failed — please try again, or call/text me directly.';
     }
