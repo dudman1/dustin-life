@@ -44,6 +44,7 @@ export default function FinalExpenseClient() {
   const formWrapRef = useRef<HTMLDivElement | null>(null);
   const shouldScrollStepRef = useRef(false);
   const formStartedRef = useRef(false);
+  const submitLockRef = useRef(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -249,6 +250,10 @@ export default function FinalExpenseClient() {
   };
 
   const submitForm = async () => {
+    if (submitLockRef.current || submitting || submitted) {
+      return;
+    }
+
     if (!formData.phone.trim()) {
       showFieldError("phone", "Please enter your phone number.", "fe-phone");
       return;
@@ -263,6 +268,7 @@ export default function FinalExpenseClient() {
 
     setSubmitError("");
     setSubmitting(true);
+    submitLockRef.current = true;
 
     try {
       const res = await fetch("/api/lead", {
@@ -294,8 +300,12 @@ export default function FinalExpenseClient() {
         content_name: "Final Expense Quote Request",
         content_category: "final_expense",
       }, { eventID: data.eventId as string });
+      const dataLayerWindow = window as Window & { dataLayer?: Record<string, unknown>[] };
+      dataLayerWindow.dataLayer = dataLayerWindow.dataLayer || [];
+      dataLayerWindow.dataLayer.push({ event: "generate_lead", form: "final_expense" });
       setSubmitted(true);
     } catch (error: unknown) {
+      submitLockRef.current = false;
       setSubmitError(
         error instanceof Error ? error.message : "Something went wrong. Please try again.",
       );

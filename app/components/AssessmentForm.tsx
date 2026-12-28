@@ -1,8 +1,9 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "@/app/dustinlife-v2.module.css";
 
 const FIELD_KEYS = ["name", "email", "phone", "state"] as const;
@@ -23,7 +24,20 @@ const STATES = [
   "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
 ];
 
+function assessmentFormName(pathname: string | null): string {
+  const path = (pathname ?? "").replace(/\/+$/, "") || "/";
+  if (path === "/" || path === "/index.html") {
+    return "assessment_home";
+  }
+  if (path === "/indexed-universal-life" || path === "/indexed-universal-life.html") {
+    return "assessment_iul";
+  }
+  return "assessment";
+}
+
 export default function AssessmentForm() {
+  const pathname = usePathname();
+  const submitLockRef = useRef(false);
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -44,6 +58,9 @@ export default function AssessmentForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitLockRef.current || submitting || submitted) {
+      return;
+    }
     setError("");
     setCheckboxError({ sms: false, terms: false });
 
@@ -71,6 +88,7 @@ export default function AssessmentForm() {
     }
 
     setSubmitting(true);
+    submitLockRef.current = true;
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
@@ -83,8 +101,12 @@ export default function AssessmentForm() {
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
 
+      const dataLayerWindow = window as Window & { dataLayer?: Record<string, unknown>[] };
+      dataLayerWindow.dataLayer = dataLayerWindow.dataLayer || [];
+      dataLayerWindow.dataLayer.push({ event: "generate_lead", form: assessmentFormName(pathname) });
       setSubmitted(true);
     } catch (err: unknown) {
+      submitLockRef.current = false;
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
