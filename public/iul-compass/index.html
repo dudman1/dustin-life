@@ -950,6 +950,14 @@ function bindLeadForm(){
       if(!res.mocked){
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({event: 'generate_lead', form: 'iul_compass'});
+        try{
+          if(typeof window.gtag === 'function'){
+            window.gtag('event', 'conversion', {'send_to': 'AW-18661042184/k1x6CIiGtNYdEIjQo8JF'});
+          }else{
+            window.dataLayer = window.dataLayer || [];
+            (function(){ window.dataLayer.push(arguments); })('event', 'conversion', {'send_to': 'AW-18661042184/k1x6CIiGtNYdEIjQo8JF'});
+          }
+        }catch(e){}
       }
       statusEl.className = 'status ok';
       statusEl.textContent = res.mocked

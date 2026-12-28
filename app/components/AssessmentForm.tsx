@@ -35,6 +35,32 @@ function assessmentFormName(pathname: string | null): string {
   return "assessment";
 }
 
+const GOOGLE_ADS_CONVERSION_SEND_TO = "AW-18661042184/k1x6CIiGtNYdEIjQo8JF";
+
+type AdsTrackingWindow = Window & {
+  gtag?: (...args: unknown[]) => void;
+  dataLayer?: unknown[];
+};
+
+function fireGoogleAdsConversion() {
+  try {
+    const adsWindow = window as AdsTrackingWindow;
+    if (typeof adsWindow.gtag === "function") {
+      adsWindow.gtag("event", "conversion", { send_to: GOOGLE_ADS_CONVERSION_SEND_TO });
+      return;
+    }
+    adsWindow.dataLayer = adsWindow.dataLayer || [];
+    const dataLayer = adsWindow.dataLayer;
+    const pushGtagArguments = function () {
+      // eslint-disable-next-line prefer-rest-params -- gtag() pushes Arguments, not an array
+      dataLayer.push(arguments);
+    } as (command: string, eventName: string, params: { send_to: string }) => void;
+    pushGtagArguments("event", "conversion", { send_to: GOOGLE_ADS_CONVERSION_SEND_TO });
+  } catch {
+    // Missing or blocked tag APIs must not break a successful submit.
+  }
+}
+
 export default function AssessmentForm() {
   const pathname = usePathname();
   const submitLockRef = useRef(false);
@@ -104,6 +130,7 @@ export default function AssessmentForm() {
       const dataLayerWindow = window as Window & { dataLayer?: Record<string, unknown>[] };
       dataLayerWindow.dataLayer = dataLayerWindow.dataLayer || [];
       dataLayerWindow.dataLayer.push({ event: "generate_lead", form: assessmentFormName(pathname) });
+      fireGoogleAdsConversion();
       setSubmitted(true);
     } catch (err: unknown) {
       submitLockRef.current = false;
