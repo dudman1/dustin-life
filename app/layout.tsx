@@ -38,6 +38,12 @@ export default function RootLayout({
       className={`${sourceSans.variable} ${playfair.variable} h-full antialiased`}
     >
       <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T7BX6LMN"></script>
+        <script dangerouslySetInnerHTML={{ __html: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+` }} />
         <script dangerouslySetInnerHTML={{ __html: `
  !function(f,b,e,v,n,t,s)
  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
