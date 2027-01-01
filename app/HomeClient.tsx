@@ -4,6 +4,7 @@ import Link from "next/link";
 import SiteChrome from "@/app/components/SiteChrome";
 import AssessmentForm from "@/app/components/AssessmentForm";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/contact";
+import { LICENSED_STATE_COUNT, LICENSED_STATES_TEXT } from "@/lib/licensing";
 import styles from "./dustinlife-v2.module.css";
 
 function ShieldIcon() {
@@ -48,7 +49,7 @@ export default function HomeClient() {
                   </div>
                   <div className={styles.eyebrow}>
                     <ShieldIcon />
-                    Licensed Nationwide
+                    Licensed in {LICENSED_STATE_COUNT} States
                   </div>
                 </div>
                 <h1 className={styles.display}>Let&apos;s figure out what you <em className={styles.heroAccent}>actually</em> need</h1>
@@ -69,7 +70,7 @@ export default function HomeClient() {
               <aside className={styles.heroChecklistCard}>
                 <div className={styles.heroChecklistHeader}>What you can expect</div>
                 <ul className={styles.heroChecklist}>
-                  <li className={styles.heroChecklistItem}><CheckIcon />Independent agent, licensed nationwide</li>
+                  <li className={styles.heroChecklistItem}><CheckIcon />Independent agent, licensed in {LICENSED_STATE_COUNT} states</li>
                   <li className={styles.heroChecklistItem}><CheckIcon />Final Expense and IUL paths</li>
                   <li className={styles.heroChecklistItem}><CheckIcon />Human guidance, no pressure</li>
                   <li className={styles.heroChecklistItem}><CheckIcon />No obligation to buy</li>
@@ -122,7 +123,7 @@ export default function HomeClient() {
                 <div className={styles.eyebrow}>How it works</div>
                 <h2 className={styles.sectionTitle}>A calm process with a real expert guiding you</h2>
                 <p className={styles.sectionIntro}>
-                  I help families nationwide compare life insurance options with a straightforward process,
+                  I help families in {LICENSED_STATES_TEXT} compare life insurance options with a straightforward process,
                   honest answers, and no captive carrier agenda.
                 </p>
               </div>
