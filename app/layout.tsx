@@ -18,9 +18,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Dustin Life Insurance — Family Protection",
+  title: "Dustin Life Insurance — Nationwide Family Protection",
   description:
-    "Dustin McCormick helps families protect what matters most with life insurance options including Indexed Universal Life and Final Expense coverage.",
+    "Dustin McCormick helps families nationwide protect what matters most with life insurance options including Indexed Universal Life and Final Expense coverage.",
   icons: {
     icon: "/favicon.ico",
     apple: "/favicon_gold_180.png",
