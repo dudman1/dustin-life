@@ -1,10 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from "@/lib/contact";
-import { LICENSED_STATE_COUNT } from "@/lib/licensing";
 import HomeClient from "./HomeClient";
 
 export const metadata = pageMetadata({
-  title: `Dustin McCormick | Independent Life Insurance Agent | Licensed in ${LICENSED_STATE_COUNT} States`,
+  title: "Dustin McCormick | Independent Life Insurance Agent | Licensed Nationwide",
   description:
     "Independent life insurance agent helping families compare final expense and IUL options. No pressure, no obligation.",
   path: "/",

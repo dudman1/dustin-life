@@ -1,6 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/contact";
-import { LICENSED_STATES_TEXT } from "@/lib/licensing";
 import SiteChrome from "@/app/components/SiteChrome";
 import styles from "../dustinlife-v2.module.css";
 
@@ -44,7 +43,7 @@ export default function Disclosures() {
 
             <h2>Licensing</h2>
             <p>
-              Dustin McCormick is licensed to sell life insurance in {LICENSED_STATES_TEXT}.
+              Dustin McCormick is licensed to sell life insurance in all 50 states.
               License information is available upon request.
             </p>
 

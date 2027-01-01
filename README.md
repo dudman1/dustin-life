@@ -1,6 +1,6 @@
 # dustinlife.com
 
-Static marketing site for **Dustin McCormick**, independent life insurance agent (licensed states are listed in `lib/licensing.ts`). Built with Next.js App Router as a **static export**, deployed on **Cloudflare Pages**, with a Cloudflare Pages Function for lead intake.
+Static marketing site for **Dustin McCormick**, independent life insurance agent (licensed nationwide). Built with Next.js App Router as a **static export**, deployed on **Cloudflare Pages**, with a Cloudflare Pages Function for lead intake.
 
 > **Out of scope for polish PRs:** IUL Compass under `public/iul-compass/` and Compass-related lead paths are maintained separately. Do not mix Compass assumption/API work into general site polish.
 
