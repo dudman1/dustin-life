@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/contact";
+import { LICENSED_STATES_TEXT } from "@/lib/licensing";
 import SiteChrome from "@/app/components/SiteChrome";
 import styles from "../dustinlife-v2.module.css";
 
@@ -23,7 +24,7 @@ export default function Privacy() {
             <h2>Who We Are</h2>
             <p>
               This website is operated by <strong>William Dustin McCormick (Dustin McCormick)</strong>,
-              an independent life insurance agent serving families nationwide.
+              an independent life insurance agent licensed in {LICENSED_STATES_TEXT}.
             </p>
             <address className={styles.legalAddress}>
               William Dustin McCormick (Dustin McCormick)<br />

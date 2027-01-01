@@ -2,6 +2,7 @@
 
 import SiteChrome from "@/app/components/SiteChrome";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/contact";
+import { LICENSED_STATES_TEXT } from "@/lib/licensing";
 import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type FormDataState = {
@@ -461,7 +462,7 @@ export default function FinalExpenseClient() {
 
                   <div ref={currentStep === 2 ? activeStepRef : undefined} className={`form-step${currentStep === 2 ? " active" : ""}`} data-step="2">
                     <p className="step-question">What state do you live in?</p>
-                    <p className="step-why">Coverage availability and pricing vary by state. We&apos;re licensed in all 50 states.</p>
+                    <p className="step-why">Coverage availability and pricing vary by state. We&apos;re licensed in {LICENSED_STATES_TEXT}.</p>
                     <label className="field-label" htmlFor="fe-state">State</label>
                     <select
                       id="fe-state"
@@ -746,7 +747,7 @@ export default function FinalExpenseClient() {
           <div className="disclaimers-inner">
             <p>Final expense insurance is underwritten by various carriers. Policy features, availability, and pricing vary by state and carrier. Coverage is subject to underwriting approval.</p>
             <p>This is not a quote guarantee. Actual premium may vary based on age, health, state of residence, coverage amount, and carrier. Speak with a licensed agent for personalized information.</p>
-            <p>Dustin McCormick is a licensed independent insurance agent. National Producer Number available upon request. Licensed in all 50 states.</p>
+            <p>Dustin McCormick is a licensed independent insurance agent. National Producer Number available upon request. Licensed in {LICENSED_STATES_TEXT}.</p>
           </div>
         </div>
 

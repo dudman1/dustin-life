@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/contact";
+import { LICENSED_STATES_TEXT } from "@/lib/licensing";
 import SiteChrome from "@/app/components/SiteChrome";
 import styles from "../dustinlife-v2.module.css";
 
@@ -23,7 +24,7 @@ export default function Terms() {
             <h2>About This Website</h2>
             <p>
               This website is operated by <strong>William Dustin McCormick (Dustin McCormick)</strong>,
-              an independent life insurance agent serving families nationwide.
+              an independent life insurance agent licensed in {LICENSED_STATES_TEXT}.
               This site provides educational content about life insurance products,
               including life insurance, Indexed Universal Life (IUL), and Final Expense coverage,
               and offers visitors the ability to request quotes and schedule consultations.
