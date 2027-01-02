@@ -44,6 +44,7 @@ Do **not** change Convex/GHL project config from application polish PRs.
 - `/indexed-universal-life` – IUL explainer
 - `/iul-compass/` – Static Compass tool (separate ownership)
 - `/faq` – FAQ
+- `/articles` – Final expense articles (list and metadata in `lib/articles.ts`, shared layout in `app/components/ArticleLayout.tsx`)
 - `/privacy`, `/terms`, `/disclosures` – Legal
 
 ## Repo hygiene

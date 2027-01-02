@@ -217,6 +217,7 @@ export default function FAQPage() {
                 <div className={styles.heroActions}>
                   <Link className={styles.primaryLink} href="/#assessment">Get My Free Assessment</Link>
                   <a className={styles.outlineLink} href={`tel:${CONTACT_PHONE_TEL}`}>Call {CONTACT_PHONE_DISPLAY}</a>
+                  <Link className={styles.outlineLink} href="/articles">Read Final Expense Articles</Link>
                 </div>
               </div>
             </section>
